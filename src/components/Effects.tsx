@@ -67,6 +67,7 @@ export function Effects({ lang }: { lang: string }) {
     const ease = (el: HTMLElement, name: string, target: number) => {
       const now = shown.get(el) ?? target;
       const next = Math.abs(target - now) < 0.001 ? target : now + (target - now) * glide;
+      if (shown.get(el) === next) return false;
       shown.set(el, next);
       el.style.setProperty(name, next.toFixed(4));
       return next !== target;
@@ -85,15 +86,15 @@ export function Effects({ lang }: { lang: string }) {
       const boxes = cards.map((c) => c.getBoundingClientRect());
       let gliding = false;
       scrubbed.forEach((el, i) => {
-        if (el.classList.contains("card")) return;
         gliding = ease(el, "--p", progress[i]) || gliding;
       });
+      // Cards follow the finger exactly (no glide), and are only touched when they change.
       cards.forEach((card, i) => {
         const next = boxes[i + 1];
-        const cover = next ? clamp((boxes[i].bottom - next.top) / boxes[i].height) : 0;
-        gliding = ease(card, "--cover", cover) || gliding;
-        const at = scrubbed.indexOf(card);
-        card.style.setProperty("--p", progress[at].toFixed(4));
+        const cover = (next ? clamp((boxes[i].bottom - next.top) / boxes[i].height) : 0).toFixed(3);
+        if (card.dataset.cover === cover) return;
+        card.dataset.cover = cover;
+        card.style.setProperty("--cover", cover);
       });
       // On phones the menu folds to its links while scrolling down (see .top.compact).
       if (Math.abs(scrollY - last) >= 8) {
@@ -120,7 +121,7 @@ export function Effects({ lang }: { lang: string }) {
       const gap = deck ? parseFloat(getComputedStyle(deck).rowGap) || 0 : 0;
       let offset = 0;
       cards.forEach((card, i) => {
-        const stick = Math.min(92 + i * 7, innerHeight - card.offsetHeight - 12);
+        const stick = Math.min(88 + i * 6, innerHeight - card.offsetHeight - 12);
         card.style.setProperty("--top", `${stick}px`);
         marks[i].style.top = `${offset}px`;
         marks[i].style.scrollMarginTop = `${stick - padding}px`;

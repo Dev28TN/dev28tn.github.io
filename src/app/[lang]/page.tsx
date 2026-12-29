@@ -96,12 +96,13 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           <p className="lead">{t.work.lead}</p>
           <ol className="deck">
             {t.work.items.map((p, i) => (
-              <li className="card" key={p.name} data-spot data-scrub>
+              <li className="card" key={p.name}>
                 <b className="word" aria-hidden="true" dir="ltr">{keywords[i]}</b>
                 <div className="card-head">
                   <p className="org">{p.org}</p>
                   <h3>{p.name}</h3>
                   <p>{p.desc}</p>
+                  <p className="more">{p.more}</p>
                 </div>
                 <ul className="points">{p.points.map((x, k) => <li key={x} style={at(k)}>{x}</li>)}</ul>
                 <ul className="chips" dir="ltr">{p.stack.split(", ").map((x, k) => <li key={x} style={at(k)}>{x}</li>)}</ul>

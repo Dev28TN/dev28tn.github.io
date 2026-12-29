@@ -66,11 +66,13 @@ const en = {
         "org": "Dana",
         "desc": "An application for creating websites, which I built with Claude and Codex and continue to develop.",
         "points": [
+          "Monorepo architecture",
           "Design, implementation and refactoring carried out with AI tools",
           "Generated code reviewed before every release",
           "Ongoing development and maintenance"
         ],
-        "stack": "Claude, Codex, AI-assisted development"
+        "stack": "Monorepo, Claude, Codex, AI-assisted development",
+        "more": "The goal of the product is to let a website be assembled and published without building each one from scratch. The codebase is organised as a monorepo, so the applications and shared packages live and evolve together."
       },
       {
         "name": "Financial accounting",
@@ -81,7 +83,8 @@ const en = {
           "Fiscal periods, detailed accounts and cost centres",
           "Server data managed with React Query and Axios"
         ],
-        "stack": "React, TypeScript, Ant Design, React Query, Axios"
+        "stack": "React, TypeScript, Ant Design, React Query, Axios",
+        "more": "Financial information passes through several stages before it becomes final, so the screens are designed around clear forms, readable tables and a traceable document status."
       },
       {
         "name": "Warehouse management",
@@ -92,7 +95,8 @@ const en = {
           "Warehouse delivery notes",
           "Recording of stock movements"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "Stock data changes constantly, so the screens focus on quick entry and a clear view of every movement in and out of the warehouse."
       },
       {
         "name": "Treasury",
@@ -103,7 +107,8 @@ const en = {
           "Receipts and payments",
           "Part of the financial side of the ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "Treasury screens sit close to accounting, so consistency of data and clarity of each operation were the main concerns."
       },
       {
         "name": "Sales and invoicing",
@@ -114,7 +119,8 @@ const en = {
           "Invoices",
           "Delivery notes"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "The sales path connects several documents to one another, so each step is designed to lead naturally to the next."
       },
       {
         "name": "Contract management",
@@ -125,7 +131,8 @@ const en = {
           "Contract management",
           "Part of the ERP system"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "Contracts are long-lived records, so the focus is on orderly entry of information and finding it again easily."
       },
       {
         "name": "Customer relationship management",
@@ -136,7 +143,8 @@ const en = {
           "Follow-up of customer relations",
           "Part of the ERP system"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "Customer information is used by several people, so the screens aim to keep it organised and easy to follow."
       },
       {
         "name": "Production",
@@ -147,7 +155,8 @@ const en = {
           "Recording and follow-up of production",
           "Part of the ERP system"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "Production records feed other parts of the system, so accurate entry and a readable overview matter most."
       },
       {
         "name": "Office automation",
@@ -158,7 +167,8 @@ const en = {
           "Folder-based archive with preview, copy and edit",
           "Digital signature and SignalR notifications"
         ],
-        "stack": "React, TypeScript, SignalR"
+        "stack": "React, TypeScript, SignalR",
+        "more": "Official correspondence has many states and recipients. Real-time notifications keep users informed without refreshing the page."
       },
       {
         "name": "Employee welfare platform",
@@ -169,7 +179,8 @@ const en = {
           "Services and a shopping cart with QR codes",
           "Administrator and user panels with real-time request alerts"
         ],
-        "stack": "React, TypeScript, SignalR, QR codes"
+        "stack": "React, TypeScript, SignalR, QR codes",
+        "more": "The platform serves two audiences with different needs, employees and administrators, each through a panel of its own that works on desktop and mobile."
       },
       {
         "name": "Electricity purchasing system",
@@ -180,7 +191,8 @@ const en = {
           "Dashboards and access management",
           "Excel export"
         ],
-        "stack": "React, TypeScript, Excel export"
+        "stack": "React, TypeScript, Excel export",
+        "more": "Requests move between users and administrators, and dashboards give managers a summary before they go into the details."
       },
       {
         "name": "Legal platform",
@@ -191,7 +203,8 @@ const en = {
           "Protected handling of personal and professional data",
           "Form validation and case management"
         ],
-        "stack": "React, TypeScript, form validation"
+        "stack": "React, TypeScript, form validation",
+        "more": "The information handled here is sensitive, so access, validation and clear error messages received particular attention."
       }
     ]
   },
@@ -202,12 +215,13 @@ const en = {
       {
         "when": "Nov 2026 – Present",
         "org": "Dana",
-        "role": "Front-End Team Lead Developer",
+        "role": "Front-End Team Lead Developer (full-time)",
         "points": [
           "Lead front-end development, with ownership of UI implementation, technical decisions and delivery.",
           "Work daily with Claude and Codex to design, build, refactor and review production code, using AI for most of the implementation work.",
           "Write precise, structured prompts with the required context (requirements, constraints, existing code and expected output) and optimize them continuously for accurate and consistent results.",
           "Analyze UI/UX requirements and user flows with AI and personally deliver most of the UI/UX work from analysis to implementation.",
+          "Designed and built the UI/UX of various websites, working directly on the live site rather than in Figma.",
           "Review and validate AI-generated code for quality, performance and maintainability before release.",
           "Built several products through vibe coding, including a multiplatform website builder that remains under development and maintenance."
         ]
@@ -330,11 +344,13 @@ const fa: Dict = {
         "org": "دانا",
         "desc": "اپلیکیشنی برای ساخت وب‌سایت که با Claude و Codex ساخته‌ام و توسعه‌ی آن ادامه دارد.",
         "points": [
+          "ساختار مونوریپو",
           "طراحی، پیاده‌سازی و بازسازی کد با ابزارهای هوش مصنوعی",
           "بازبینی کد تولیدشده پیش از هر انتشار",
           "توسعه و پشتیبانی مستمر"
         ],
-        "stack": "Claude, Codex, AI-assisted development"
+        "stack": "Monorepo, Claude, Codex, AI-assisted development",
+        "more": "هدف محصول این است که بتوان وب‌سایت را بدون ساختن هر کدام از صفر، سر هم کرد و منتشر کرد. کد پروژه با ساختار مونوریپو سازمان‌دهی شده تا اپلیکیشن‌ها و پکیج‌های مشترک کنار هم توسعه پیدا کنند."
       },
       {
         "name": "حسابداری مالی",
@@ -345,7 +361,8 @@ const fa: Dict = {
           "دوره‌های مالی، حساب‌های تفصیلی و مراکز هزینه",
           "مدیریت داده‌ی سرور با React Query و Axios"
         ],
-        "stack": "React, TypeScript, Ant Design, React Query, Axios"
+        "stack": "React, TypeScript, Ant Design, React Query, Axios",
+        "more": "اطلاعات مالی پیش از قطعی شدن از چند مرحله می‌گذرد؛ به همین دلیل صفحه‌ها بر پایه‌ی فرم‌های روشن، جدول‌های خوانا و وضعیت قابل پیگیری سند طراحی شده‌اند."
       },
       {
         "name": "انبارداری",
@@ -356,7 +373,8 @@ const fa: Dict = {
           "حواله‌های انبار",
           "ثبت گردش کالا"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "داده‌های انبار مدام تغییر می‌کنند؛ تمرکز صفحه‌ها بر ثبت سریع و دیدن روشن هر ورود و خروج کالا است."
       },
       {
         "name": "خزانه‌داری",
@@ -367,7 +385,8 @@ const fa: Dict = {
           "دریافت و پرداخت",
           "بخشی از حوزه‌ی مالی ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "صفحه‌های خزانه ارتباط نزدیکی با حسابداری دارند؛ یکدستی داده‌ها و روشن بودن هر عملیات مهم‌ترین ملاحظه بود."
       },
       {
         "name": "فروش و فاکتور",
@@ -378,7 +397,8 @@ const fa: Dict = {
           "فاکتور",
           "حواله"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "مسیر فروش چند سند را به هم وصل می‌کند؛ هر مرحله طوری طراحی شده که کاربر به‌طور طبیعی به مرحله‌ی بعد برسد."
       },
       {
         "name": "مدیریت قراردادها",
@@ -389,7 +409,8 @@ const fa: Dict = {
           "مدیریت قراردادها",
           "بخشی از سامانه‌ی ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "قرارداد سندی بلندمدت است؛ تمرکز بر ثبت منظم اطلاعات و پیدا کردن دوباره‌ی آسان آن‌هاست."
       },
       {
         "name": "مدیریت ارتباط با مشتریان (CRM)",
@@ -400,7 +421,8 @@ const fa: Dict = {
           "پیگیری ارتباط با مشتریان",
           "بخشی از سامانه‌ی ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "اطلاعات مشتری را چند نفر استفاده می‌کنند؛ صفحه‌ها آن را مرتب و قابل پیگیری نگه می‌دارند."
       },
       {
         "name": "تولید",
@@ -411,7 +433,8 @@ const fa: Dict = {
           "ثبت و پیگیری تولید",
           "بخشی از سامانه‌ی ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "اطلاعات تولید به بخش‌های دیگر سامانه می‌رسد؛ ثبت دقیق و نمای کلی خوانا بیشترین اهمیت را دارد."
       },
       {
         "name": "اتوماسیون اداری",
@@ -422,7 +445,8 @@ const fa: Dict = {
           "بایگانی پوشه‌ای با پیش‌نمایش، رونوشت و ویرایش",
           "امضای دیجیتال و اعلان با SignalR"
         ],
-        "stack": "React, TypeScript, SignalR"
+        "stack": "React, TypeScript, SignalR",
+        "more": "مکاتبات رسمی وضعیت‌ها و گیرندگان متعددی دارند. اعلان‌های لحظه‌ای کاربران را بدون تازه‌سازی صفحه در جریان می‌گذارد."
       },
       {
         "name": "سامانه‌ی رفاهی کارکنان",
@@ -433,7 +457,8 @@ const fa: Dict = {
           "خدمات و سبد خرید با کد QR",
           "پنل مدیر و کاربر با اعلان لحظه‌ای درخواست‌ها"
         ],
-        "stack": "React, TypeScript, SignalR, QR codes"
+        "stack": "React, TypeScript, SignalR, QR codes",
+        "more": "سامانه دو گروه کاربر با نیازهای متفاوت دارد، کارکنان و مدیران؛ هر کدام پنل جداگانه‌ای دارند که روی دسکتاپ و موبایل کار می‌کند."
       },
       {
         "name": "سامانه‌ی خرید برق",
@@ -444,7 +469,8 @@ const fa: Dict = {
           "داشبورد و مدیریت دسترسی",
           "خروجی Excel"
         ],
-        "stack": "React, TypeScript, Excel export"
+        "stack": "React, TypeScript, Excel export",
+        "more": "درخواست‌ها بین کاربر و مدیر جابه‌جا می‌شوند و داشبوردها پیش از ورود به جزئیات، تصویر کلی را به مدیر می‌دهند."
       },
       {
         "name": "سامانه‌ی حقوقی",
@@ -455,7 +481,8 @@ const fa: Dict = {
           "نگه‌داری امن اطلاعات شخصی و حرفه‌ای",
           "اعتبارسنجی فرم‌ها و مدیریت پرونده"
         ],
-        "stack": "React, TypeScript, form validation"
+        "stack": "React, TypeScript, form validation",
+        "more": "اطلاعات این سامانه حساس است؛ به دسترسی‌ها، اعتبارسنجی و پیام‌های خطای روشن توجه ویژه شده است."
       }
     ]
   },
@@ -466,12 +493,13 @@ const fa: Dict = {
       {
         "when": "آبان ۱۴۰۵ تا اکنون",
         "org": "دانا",
-        "role": "لید تیم توسعه‌ی فرانت‌اند",
+        "role": "لید تیم توسعه‌ی فرانت‌اند (تمام‌وقت)",
         "points": [
           "راهبری توسعه‌ی فرانت‌اند با مسئولیت پیاده‌سازی رابط کاربری، تصمیم‌های فنی و تحویل.",
           "استفاده‌ی روزانه از Claude و Codex برای طراحی، ساخت، بازسازی و بازبینی کد محصول؛ بخش عمده‌ی پیاده‌سازی با کمک هوش مصنوعی انجام می‌شود.",
           "نگارش پرامپت‌های دقیق و ساختاریافته شامل نیازمندی‌ها، محدودیت‌ها، کد موجود و خروجی مورد انتظار، و بهینه‌سازی مستمر آن‌ها برای نتایج دقیق و یکدست.",
           "تحلیل نیازمندی‌های UI/UX و جریان‌های کاربری با کمک هوش مصنوعی و انجام بخش عمده‌ی کار UI/UX از تحلیل تا پیاده‌سازی.",
+          "طراحی و پیاده‌سازی UI/UX وب‌سایت‌های مختلف، مستقیماً روی خود سایت و نه در Figma.",
           "بازبینی و تأیید کد تولیدشده از نظر کیفیت، کارایی و نگه‌داری‌پذیری پیش از انتشار.",
           "ساخت چندین محصول به روش vibe coding، از جمله سایت‌ساز چندسکویی که توسعه و پشتیبانی آن ادامه دارد."
         ]
@@ -592,11 +620,13 @@ const ar: Dict = {
         "org": "دانا",
         "desc": "تطبيق لإنشاء المواقع بنيته باستخدام Claude وCodex وما زلت أطوّره.",
         "points": [
+          "بنية المستودع الموحّد (monorepo)",
           "التصميم والتنفيذ وإعادة الهيكلة بأدوات الذكاء الاصطناعي",
           "مراجعة الشيفرة المولَّدة قبل كل إصدار",
           "تطوير وصيانة مستمران"
         ],
-        "stack": "Claude, Codex, AI-assisted development"
+        "stack": "Monorepo, Claude, Codex, AI-assisted development",
+        "more": "يهدف المنتج إلى تركيب المواقع ونشرها دون بناء كل موقع من الصفر. الشيفرة منظمة على هيئة مستودع موحّد (monorepo) لتتطور التطبيقات والحزم المشتركة معاً."
       },
       {
         "name": "المحاسبة المالية",
@@ -607,7 +637,8 @@ const ar: Dict = {
           "الفترات المالية والحسابات التفصيلية ومراكز التكلفة",
           "إدارة بيانات الخادم عبر React Query وAxios"
         ],
-        "stack": "React, TypeScript, Ant Design, React Query, Axios"
+        "stack": "React, TypeScript, Ant Design, React Query, Axios",
+        "more": "تمر البيانات المالية بعدة مراحل قبل اعتمادها، لذا صُممت الشاشات حول نماذج واضحة وجداول مقروءة وحالة مستند يمكن تتبعها."
       },
       {
         "name": "إدارة المستودعات",
@@ -618,7 +649,8 @@ const ar: Dict = {
           "أذونات صرف المستودع",
           "تسجيل حركة البضائع"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "تتغير بيانات المخازن باستمرار، لذا تركز الشاشات على الإدخال السريع ورؤية كل حركة دخول وخروج بوضوح."
       },
       {
         "name": "الخزينة",
@@ -629,7 +661,8 @@ const ar: Dict = {
           "المقبوضات والمدفوعات",
           "ضمن الجانب المالي من ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "ترتبط شاشات الخزينة بالمحاسبة ارتباطاً وثيقاً، فكان اتساق البيانات ووضوح كل عملية أهم ما يُراعى."
       },
       {
         "name": "المبيعات والفواتير",
@@ -640,7 +673,8 @@ const ar: Dict = {
           "الفواتير",
           "أذونات التسليم"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "يربط مسار المبيعات بين عدة مستندات، وصُممت كل خطوة لتقود إلى التالية بشكل طبيعي."
       },
       {
         "name": "إدارة العقود",
@@ -651,7 +685,8 @@ const ar: Dict = {
           "إدارة العقود",
           "ضمن نظام ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "العقود سجلات طويلة الأمد، لذا ينصب التركيز على الإدخال المنظم وسهولة الوصول إليها لاحقاً."
       },
       {
         "name": "إدارة علاقات العملاء (CRM)",
@@ -662,7 +697,8 @@ const ar: Dict = {
           "متابعة علاقات العملاء",
           "ضمن نظام ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "يستخدم بيانات العملاء أكثر من شخص، لذا تحافظ الشاشات على ترتيبها وسهولة متابعتها."
       },
       {
         "name": "الإنتاج",
@@ -673,7 +709,8 @@ const ar: Dict = {
           "تسجيل الإنتاج ومتابعته",
           "ضمن نظام ERP"
         ],
-        "stack": "React, TypeScript, Ant Design"
+        "stack": "React, TypeScript, Ant Design",
+        "more": "تغذي بيانات الإنتاج أقسام النظام الأخرى، لذا تأتي دقة الإدخال ووضوح الملخص أولاً."
       },
       {
         "name": "الأتمتة المكتبية",
@@ -684,7 +721,8 @@ const ar: Dict = {
           "أرشيف في مجلدات مع المعاينة والنسخ والتعديل",
           "التوقيع الرقمي وإشعارات SignalR"
         ],
-        "stack": "React, TypeScript, SignalR"
+        "stack": "React, TypeScript, SignalR",
+        "more": "للمراسلات الرسمية حالات ومستلمون كثر، وتُبقي الإشعارات الفورية المستخدمين على اطلاع دون تحديث الصفحة."
       },
       {
         "name": "منصة رفاه الموظفين",
@@ -695,7 +733,8 @@ const ar: Dict = {
           "الخدمات وسلة المشتريات برموز QR",
           "لوحتا المدير والمستخدم مع تنبيهات فورية للطلبات"
         ],
-        "stack": "React, TypeScript, SignalR, QR codes"
+        "stack": "React, TypeScript, SignalR, QR codes",
+        "more": "تخدم المنصة فئتين مختلفتين، الموظفين والمديرين، ولكل منهما لوحة تعمل على الحاسوب والهاتف."
       },
       {
         "name": "نظام شراء الكهرباء",
@@ -706,7 +745,8 @@ const ar: Dict = {
           "لوحات البيانات وإدارة الصلاحيات",
           "تصدير Excel"
         ],
-        "stack": "React, TypeScript, Excel export"
+        "stack": "React, TypeScript, Excel export",
+        "more": "تنتقل الطلبات بين المستخدم والمدير، وتمنح لوحات البيانات المديرين صورة عامة قبل التفاصيل."
       },
       {
         "name": "المنصة القانونية",
@@ -717,7 +757,8 @@ const ar: Dict = {
           "حماية البيانات الشخصية والمهنية",
           "التحقق من النماذج وإدارة القضايا"
         ],
-        "stack": "React, TypeScript, form validation"
+        "stack": "React, TypeScript, form validation",
+        "more": "البيانات هنا حساسة، لذا حظيت الصلاحيات والتحقق ورسائل الخطأ الواضحة بعناية خاصة."
       }
     ]
   },
@@ -728,12 +769,13 @@ const ar: Dict = {
       {
         "when": "نوفمبر 2026 – حتى الآن",
         "org": "دانا",
-        "role": "قائدة فريق تطوير الواجهات الأمامية",
+        "role": "قائدة فريق تطوير الواجهات الأمامية (دوام كامل)",
         "points": [
           "قيادة تطوير الواجهات الأمامية مع مسؤولية تنفيذ واجهات المستخدم والقرارات التقنية والتسليم.",
           "العمل يومياً مع Claude وCodex على تصميم شيفرة الإنتاج وبنائها وإعادة هيكلتها ومراجعتها، مع إنجاز معظم التنفيذ بمساعدة الذكاء الاصطناعي.",
           "كتابة تعليمات دقيقة ومنظمة تتضمن السياق اللازم (المتطلبات والقيود والشيفرة الحالية والنتيجة المطلوبة) وتحسينها باستمرار للحصول على نتائج دقيقة ومتسقة.",
           "تحليل متطلبات UI/UX ومسارات المستخدم بمساعدة الذكاء الاصطناعي، وإنجاز معظم أعمال UI/UX من التحليل إلى التنفيذ.",
+          "تصميم وتنفيذ UI/UX لمواقع مختلفة، مباشرةً على الموقع نفسه لا في Figma.",
           "مراجعة الشيفرة المولَّدة والتحقق من جودتها وأدائها وقابلية صيانتها قبل الإطلاق.",
           "بناء عدة منتجات بأسلوب vibe coding، منها منشئ مواقع متعدد المنصات ما زال قيد التطوير والصيانة."
         ]

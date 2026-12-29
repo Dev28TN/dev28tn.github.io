@@ -1,22 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Estedad } from "next/font/google";
 import { notFound } from "next/navigation";
 import { dirOf, isLocale, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import "../globals.css";
 
-const vazir = localFont({
-  src: "../fonts/vazirmatn.woff2",
-  weight: "100 900",
-  display: "swap",
-  variable: "--font-vazir",
-});
+// Downloaded at build time and served from this site.
+const estedad = Estedad({ subsets: ["arabic", "latin"], display: "swap", variable: "--font-fa", adjustFontFallback: false });
 
 // Runs before first paint so the saved theme never flashes.
 const boot = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t||'dark';d.classList.add('js')})()`;
 
 export const viewport: Viewport = {
-  themeColor: "#0a1330",
+  themeColor: "#0c1445",
 };
 
 export const dynamicParams = false;
@@ -45,7 +41,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} dir={dirOf(lang)} className={vazir.variable} suppressHydrationWarning>
+    <html lang={lang} dir={dirOf(lang)} className={estedad.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
