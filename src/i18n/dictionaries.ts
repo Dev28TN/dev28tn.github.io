@@ -31,7 +31,7 @@ const en = {
       "label": "years of experience"
     },
     {
-      "value": "9",
+      "value": "12",
       "label": "selected projects"
     },
     {
@@ -45,7 +45,7 @@ const en = {
     "points": [
       {
         "t": "Enterprise systems",
-        "d": "Financial accounting, warehouse, treasury, sales and invoicing, office automation, employee welfare, cartable and legal management modules, each with administrator and user panels."
+        "d": "Financial accounting, warehouse, treasury, sales and invoicing, contracts, CRM, production, office automation, employee welfare, cartable and legal management modules, each with administrator and user panels."
       },
       {
         "t": "Technical leadership",
@@ -59,7 +59,7 @@ const en = {
   },
   "work": {
     "title": "Selected projects",
-    "lead": "Nine products from my work at Dana and in enterprise software teams.",
+    "lead": "Twelve products from my work at Dana and in enterprise software teams.",
     "items": [
       {
         "name": "Multiplatform website builder",
@@ -108,11 +108,44 @@ const en = {
       {
         "name": "Sales and invoicing",
         "org": "ERP module",
-        "desc": "The sales cycle of the enterprise system, from the invoice to the delivery note.",
+        "desc": "The sales cycle of the enterprise system, from the pre-invoice to the final invoice.",
         "points": [
-          "Sales operations",
+          "Pre-invoices",
           "Invoices",
           "Delivery notes"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "Contract management",
+        "org": "ERP module",
+        "desc": "The part of the enterprise system where the organisation's contracts are recorded and managed.",
+        "points": [
+          "Contract registration",
+          "Contract management",
+          "Part of the ERP system"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "Customer relationship management",
+        "org": "ERP module",
+        "desc": "The CRM part of the enterprise system, where the organisation's dealings with its customers are recorded and followed.",
+        "points": [
+          "Customer records",
+          "Follow-up of customer relations",
+          "Part of the ERP system"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "Production",
+        "org": "ERP module",
+        "desc": "The production side of the enterprise system, for recording and managing manufacturing operations.",
+        "points": [
+          "Production operations",
+          "Recording and follow-up of production",
+          "Part of the ERP system"
         ],
         "stack": "React, TypeScript, Ant Design"
       },
@@ -185,7 +218,7 @@ const en = {
         "role": "Front-End Developer (full-time)",
         "points": [
           "Developed and maintained enterprise web applications and ERP modules with React and TypeScript, using reusable components built on Ant Design.",
-          "Delivered financial accounting, warehouse (goods receipts and issues), treasury, sales, invoicing and delivery note, office automation, employee welfare, cartable and legal management modules, with responsive administration and user panels.",
+          "Delivered financial accounting, warehouse (goods receipts and issues), treasury, sales, invoicing and delivery note, contract management, CRM, production, office automation, employee welfare, cartable and legal management modules, with responsive administration and user panels.",
           "Implemented real-time features with SignalR (online status, notifications and live data synchronization) and integrated APIs with Axios and React Query for caching and server-state management.",
           "Built Excel export, PDF generation and file upload and download features, in close collaboration with back-end developers and UI/UX designers."
         ]
@@ -262,7 +295,7 @@ const fa: Dict = {
       "label": "سال سابقه‌ی کاری"
     },
     {
-      "value": "۹",
+      "value": "۱۲",
       "label": "پروژه‌ی منتخب"
     },
     {
@@ -276,7 +309,7 @@ const fa: Dict = {
     "points": [
       {
         "t": "سامانه‌های سازمانی",
-        "d": "ماژول‌های حسابداری مالی، انبارداری، خزانه‌داری، فروش و فاکتور، اتوماسیون اداری، رفاهی کارکنان، کارتابل و امور حقوقی، هر کدام با پنل مدیر و کاربر."
+        "d": "ماژول‌های حسابداری مالی، انبارداری، خزانه‌داری، فروش و فاکتور، قراردادها، CRM، تولید، اتوماسیون اداری، رفاهی کارکنان، کارتابل و امور حقوقی، هر کدام با پنل مدیر و کاربر."
       },
       {
         "t": "راهبری فنی",
@@ -290,7 +323,7 @@ const fa: Dict = {
   },
   "work": {
     "title": "پروژه‌های منتخب",
-    "lead": "نه محصول از دوره‌ی کاری‌ام در دانا و تیم‌های نرم‌افزار سازمانی.",
+    "lead": "دوازده محصول از دوره‌ی کاری‌ام در دانا و تیم‌های نرم‌افزار سازمانی.",
     "items": [
       {
         "name": "سایت‌ساز چندسکویی",
@@ -339,11 +372,44 @@ const fa: Dict = {
       {
         "name": "فروش و فاکتور",
         "org": "ماژول ERP",
-        "desc": "چرخه‌ی فروش در سامانه‌ی سازمانی، از صدور فاکتور تا حواله.",
+        "desc": "چرخه‌ی فروش در سامانه‌ی سازمانی، از پیش‌فاکتور تا فاکتور.",
         "points": [
-          "عملیات فروش",
+          "پیش‌فاکتور",
           "فاکتور",
           "حواله"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "مدیریت قراردادها",
+        "org": "ماژول ERP",
+        "desc": "بخشی از سامانه‌ی سازمانی برای ثبت و مدیریت قراردادهای سازمان.",
+        "points": [
+          "ثبت قراردادها",
+          "مدیریت قراردادها",
+          "بخشی از سامانه‌ی ERP"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "مدیریت ارتباط با مشتریان (CRM)",
+        "org": "ماژول ERP",
+        "desc": "بخش CRM سامانه‌ی سازمانی، برای ثبت و پیگیری ارتباط سازمان با مشتریان.",
+        "points": [
+          "ثبت اطلاعات مشتریان",
+          "پیگیری ارتباط با مشتریان",
+          "بخشی از سامانه‌ی ERP"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "تولید",
+        "org": "ماژول ERP",
+        "desc": "بخش تولید سامانه‌ی سازمانی، برای ثبت و مدیریت عملیات تولید.",
+        "points": [
+          "عملیات تولید",
+          "ثبت و پیگیری تولید",
+          "بخشی از سامانه‌ی ERP"
         ],
         "stack": "React, TypeScript, Ant Design"
       },
@@ -416,7 +482,7 @@ const fa: Dict = {
         "role": "توسعه‌دهنده‌ی فرانت‌اند (تمام‌وقت)",
         "points": [
           "توسعه و نگه‌داری وب‌اپلیکیشن‌های سازمانی و ماژول‌های ERP با React و TypeScript و کامپوننت‌های قابل استفاده‌ی مجدد مبتنی بر Ant Design.",
-          "تحویل ماژول‌های حسابداری مالی، انبارداری (ورود و خروج کالا)، خزانه‌داری، فروش، فاکتور و حواله، اتوماسیون اداری، رفاهی کارکنان، کارتابل و مدیریت امور حقوقی، همراه با پنل‌های واکنش‌گرای مدیر و کاربر.",
+          "تحویل ماژول‌های حسابداری مالی، انبارداری (ورود و خروج کالا)، خزانه‌داری، فروش، فاکتور و حواله، قراردادها، CRM، تولید، اتوماسیون اداری، رفاهی کارکنان، کارتابل و مدیریت امور حقوقی، همراه با پنل‌های واکنش‌گرای مدیر و کاربر.",
           "پیاده‌سازی امکانات بلادرنگ با SignalR (وضعیت آنلاین، اعلان و همگام‌سازی داده) و اتصال به API با Axios و React Query برای کش و مدیریت وضعیت سرور.",
           "پیاده‌سازی خروجی Excel، تولید PDF و بارگذاری و دریافت فایل، در همکاری نزدیک با توسعه‌دهندگان بک‌اند و طراحان UI/UX."
         ]
@@ -491,7 +557,7 @@ const ar: Dict = {
       "label": "سنوات من الخبرة"
     },
     {
-      "value": "9",
+      "value": "12",
       "label": "مشاريع مختارة"
     },
     {
@@ -505,7 +571,7 @@ const ar: Dict = {
     "points": [
       {
         "t": "الأنظمة المؤسسية",
-        "d": "وحدات المحاسبة المالية والمستودعات والخزينة والمبيعات والفواتير والأتمتة المكتبية ورفاه الموظفين والمراسلات والشؤون القانونية، مع لوحة للمدير وأخرى للمستخدم."
+        "d": "وحدات المحاسبة المالية والمستودعات والخزينة والمبيعات والفواتير والعقود وCRM والإنتاج والأتمتة المكتبية ورفاه الموظفين والمراسلات والشؤون القانونية، مع لوحة للمدير وأخرى للمستخدم."
       },
       {
         "t": "القيادة التقنية",
@@ -519,7 +585,7 @@ const ar: Dict = {
   },
   "work": {
     "title": "مشاريع مختارة",
-    "lead": "تسعة منتجات من عملي في دانا وضمن فرق البرمجيات المؤسسية.",
+    "lead": "اثنا عشر منتجاً من عملي في دانا وضمن فرق البرمجيات المؤسسية.",
     "items": [
       {
         "name": "منشئ مواقع متعدد المنصات",
@@ -568,11 +634,44 @@ const ar: Dict = {
       {
         "name": "المبيعات والفواتير",
         "org": "وحدة ERP",
-        "desc": "دورة المبيعات في النظام المؤسسي، من الفاتورة إلى إذن التسليم.",
+        "desc": "دورة المبيعات في النظام المؤسسي، من الفاتورة المبدئية إلى الفاتورة النهائية.",
         "points": [
-          "عمليات المبيعات",
+          "الفواتير المبدئية",
           "الفواتير",
           "أذونات التسليم"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "إدارة العقود",
+        "org": "وحدة ERP",
+        "desc": "القسم المخصص لتسجيل عقود المؤسسة وإدارتها في النظام المؤسسي.",
+        "points": [
+          "تسجيل العقود",
+          "إدارة العقود",
+          "ضمن نظام ERP"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "إدارة علاقات العملاء (CRM)",
+        "org": "وحدة ERP",
+        "desc": "قسم CRM في النظام المؤسسي، لتسجيل علاقة المؤسسة بعملائها ومتابعتها.",
+        "points": [
+          "تسجيل بيانات العملاء",
+          "متابعة علاقات العملاء",
+          "ضمن نظام ERP"
+        ],
+        "stack": "React, TypeScript, Ant Design"
+      },
+      {
+        "name": "الإنتاج",
+        "org": "وحدة ERP",
+        "desc": "قسم الإنتاج في النظام المؤسسي، لتسجيل عمليات الإنتاج وإدارتها.",
+        "points": [
+          "عمليات الإنتاج",
+          "تسجيل الإنتاج ومتابعته",
+          "ضمن نظام ERP"
         ],
         "stack": "React, TypeScript, Ant Design"
       },
@@ -645,7 +744,7 @@ const ar: Dict = {
         "role": "مطوّرة واجهات أمامية (دوام كامل)",
         "points": [
           "تطوير وصيانة تطبيقات ويب مؤسسية ووحدات ERP باستخدام React وTypeScript ومكونات قابلة لإعادة الاستخدام مبنية على Ant Design.",
-          "تسليم وحدات المحاسبة المالية والمستودعات (إدخال البضائع وإخراجها) والخزينة والمبيعات والفواتير وأذونات التسليم والأتمتة المكتبية ورفاه الموظفين والمراسلات والإدارة القانونية، مع لوحات متجاوبة للمدير والمستخدم.",
+          "تسليم وحدات المحاسبة المالية والمستودعات (إدخال البضائع وإخراجها) والخزينة والمبيعات والفواتير وأذونات التسليم والعقود وCRM والإنتاج والأتمتة المكتبية ورفاه الموظفين والمراسلات والإدارة القانونية، مع لوحات متجاوبة للمدير والمستخدم.",
           "تنفيذ خصائص فورية عبر SignalR (حالة الاتصال والإشعارات ومزامنة البيانات) وربط الواجهات البرمجية باستخدام Axios وReact Query للتخزين المؤقت وإدارة حالة الخادم.",
           "تنفيذ تصدير Excel وتوليد PDF ورفع الملفات وتنزيلها، بالتعاون الوثيق مع مطوري الخلفية ومصممي UI/UX."
         ]

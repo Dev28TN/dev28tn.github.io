@@ -120,7 +120,7 @@ export function Effects({ lang }: { lang: string }) {
       const gap = deck ? parseFloat(getComputedStyle(deck).rowGap) || 0 : 0;
       let offset = 0;
       cards.forEach((card, i) => {
-        const stick = Math.min(92 + i * 9, innerHeight - card.offsetHeight - 12);
+        const stick = Math.min(92 + i * 7, innerHeight - card.offsetHeight - 12);
         card.style.setProperty("--top", `${stick}px`);
         marks[i].style.top = `${offset}px`;
         marks[i].style.scrollMarginTop = `${stick - padding}px`;
