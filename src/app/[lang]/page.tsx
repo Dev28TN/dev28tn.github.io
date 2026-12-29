@@ -1,11 +1,15 @@
+import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { contact, isLocale, localeNames, locales } from "@/i18n/config";
 import { dictionaries, skillSets } from "@/i18n/dictionaries";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Effects } from "@/components/Effects";
-import { Phone, Shot } from "@/components/Shot";
+import { NameField } from "@/components/NameField";
+import { SkillSphere } from "@/components/SkillSphere";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { Work } from "@/components/Work";
+
+const at = (i: number) => ({ "--i": i }) as CSSProperties;
+const keywords = ["AI", "ERP", "SignalR", "QR", "Excel", "Forms"];
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -40,40 +44,45 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
 
       <main id="main">
         <section className="hero">
+          <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
+          <NameField />
           <div className="hero-in">
             <h1>{t.name.join(" ")}</h1>
-            <div className="hero-text">
-              <p className="role">{t.role}</p>
-              <p className="intro">{t.intro}</p>
-              <div className="actions">
-                <a className="btn" href="#work">{t.hero.primary}</a>
-                <a className="btn ghost-btn" href={contact.resume} download>{t.hero.resume}</a>
-              </div>
+            <p className="role">{t.role}</p>
+            <div className="ticker" dir="ltr" aria-hidden="true">
+              <ul>{["React", "Next.js", "TypeScript", "SignalR", "Ant Design", "Claude", "React"].map((w, i) => <li key={i}>{w}</li>)}</ul>
             </div>
-            <dl className="stats">
-              {t.stats.map((s) => (
-                <div key={s.label}>
-                  <dt>{s.label}</dt>
-                  <dd><bdi dir="ltr">{s.value}</bdi></dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="stage" role="img" aria-label={t.hero.shots}>
-            <div className="window">
-              <div className="chrome" aria-hidden="true"><i /><i /><i /></div>
-              <Shot index={4} />
+            <p className="intro">{t.intro}</p>
+            <div className="actions">
+              <a className="btn" href="#work" data-magnet>{t.hero.primary}</a>
+              <a className="btn ghost-btn" href={contact.resume} download data-magnet>{t.hero.resume}</a>
             </div>
-            <Phone />
           </div>
+          <p className="hint">{t.hero.hint}</p>
         </section>
 
+        <div className="band" data-scrub aria-hidden="true" dir="ltr">
+          {[skillSets[0], skillSets[5], skillSets[3]].map((set, i) => (
+            <ul key={i}>{[...set, ...set].map((x, k) => <li key={k}>{x}</li>)}</ul>
+          ))}
+        </div>
+
         <section className="about wrap">
-          <h2>{t.about.title}</h2>
-          <p className="statement">{t.about.lead}</p>
+          <h2 data-reveal>{t.about.title}</h2>
+          <p className="statement" data-scrub="read" style={{ "--n": t.about.lead.split(" ").length } as CSSProperties}>
+            {t.about.lead.split(" ").map((w, i) => <span key={i} style={at(i)}>{w} </span>)}
+          </p>
+          <dl className="stats" data-reveal>
+            {t.stats.map((x) => (
+              <div key={x.label}>
+                <dt>{x.label}</dt>
+                <dd><bdi dir="ltr" data-count>{x.value}</bdi></dd>
+              </div>
+            ))}
+          </dl>
           <div className="principles">
-            {t.about.points.map((p) => (
-              <article key={p.t}>
+            {t.about.points.map((p, i) => (
+              <article key={p.t} data-reveal data-spot style={at(i)}>
                 <h3>{p.t}</h3>
                 <p>{p.d}</p>
               </article>
@@ -82,17 +91,29 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section id="work" className="wrap">
-          <h2>{t.work.title}</h2>
+          <h2 data-reveal>{t.work.title}</h2>
           <p className="lead">{t.work.lead}</p>
-          <Work work={t.work} />
-          <p className="note">{t.work.note}</p>
+          <ol className="deck">
+            {t.work.items.map((p, i) => (
+              <li className="card" key={p.name} data-spot data-scrub>
+                <b className="word" aria-hidden="true" dir="ltr">{keywords[i]}</b>
+                <div className="card-head">
+                  <p className="org">{p.org}</p>
+                  <h3>{p.name}</h3>
+                  <p>{p.desc}</p>
+                </div>
+                <ul className="points">{p.points.map((x, k) => <li key={x} style={at(k)}>{x}</li>)}</ul>
+                <ul className="chips" dir="ltr">{p.stack.split(", ").map((x, k) => <li key={x} style={at(k)}>{x}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="path" className="wrap">
-          <h2>{t.path.title}</h2>
-          <ol className="timeline">
+          <h2 data-reveal>{t.path.title}</h2>
+          <ol className="timeline" data-scrub="read">
             {t.path.jobs.map((j) => (
-              <li key={j.org}>
+              <li key={j.org} data-reveal>
                 <p className="when">{j.when}</p>
                 <div>
                   <h3>{j.role}</h3>
@@ -101,7 +122,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                 </div>
               </li>
             ))}
-            <li>
+            <li data-reveal>
               <p className="when">{t.path.education.when}</p>
               <div>
                 <h3>{t.path.education.role}</h3>
@@ -113,21 +134,25 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section id="skills" className="wrap">
-          <h2>{t.skills.title}</h2>
+          <h2 data-reveal>{t.skills.title}</h2>
+          <SkillSphere items={skillSets.flat()} />
           <dl className="skills">
             {t.skills.groups.map((group, g) => (
-              <div key={group}>
+              <div key={group} data-reveal>
                 <dt>{group}</dt>
-                <dd>{skillSets[g].map((x) => <bdi key={x}>{x}</bdi>)}</dd>
+                <dd>{skillSets[g].map((x, i) => <bdi key={x} style={at(i)}>{x}</bdi>)}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section id="contact" className="contact">
-          <h2>{t.contact.title}</h2>
+        <section id="contact" className="contact" data-spot>
+          <div className="shout" data-scrub aria-hidden="true">
+            <p>{[0, 1, 2, 3].map((i) => <span key={i}>{t.contact.big}</span>)}</p>
+          </div>
+          <h2 data-reveal>{t.contact.title}</h2>
           <p className="lead">{t.contact.lead}</p>
-          <a className="mail" href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a>
+          <a className="mail" data-magnet href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a>
           <div className="actions">
             <a className="btn" href={`mailto:${contact.email}`}>{t.contact.email}</a>
             <CopyEmail email={contact.email} copy={t.contact.copy} copied={t.contact.copied} />

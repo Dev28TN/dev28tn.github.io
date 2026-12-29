@@ -23,8 +23,7 @@ const en = {
   "hero": {
     "primary": "View projects",
     "resume": "Download résumé",
-    "based": "Tehran, Iran",
-    "shots": "Representative screens of the electricity purchasing dashboard and the employee welfare app"
+    "hint": "Move across the name, or tap it"
   },
   "stats": [
     {
@@ -61,9 +60,6 @@ const en = {
   "work": {
     "title": "Selected projects",
     "lead": "Six products from my work at Dana and in enterprise software teams.",
-    "note": "The screens are representative recreations with sample data, not captures of the live products.",
-    "enlarge": "Enlarge",
-    "close": "Close",
     "items": [
       {
         "name": "Multiplatform website builder",
@@ -195,7 +191,8 @@ const en = {
     "copy": "Copy email",
     "copied": "Email copied",
     "email": "Send email",
-    "call": "Call"
+    "call": "Call",
+    "big": "Let’s work together"
   },
   "footer": "© Nafise Tehrani"
 };
@@ -225,8 +222,7 @@ const fa: Dict = {
   "hero": {
     "primary": "مشاهده‌ی پروژه‌ها",
     "resume": "دانلود رزومه",
-    "based": "تهران، ایران",
-    "shots": "نمای نمونه از داشبورد خرید برق و اپلیکیشن رفاهی کارکنان"
+    "hint": "نشانگر را روی اسم حرکت دهید یا لمسش کنید"
   },
   "stats": [
     {
@@ -263,9 +259,6 @@ const fa: Dict = {
   "work": {
     "title": "پروژه‌های منتخب",
     "lead": "شش محصول از دوره‌ی کاری‌ام در دانا و تیم‌های نرم‌افزار سازمانی.",
-    "note": "تصاویر، بازسازی نمایشی رابط‌ها با داده‌های نمونه هستند و از محصول واقعی گرفته نشده‌اند.",
-    "enlarge": "بزرگ‌نمایی",
-    "close": "بستن",
     "items": [
       {
         "name": "سایت‌ساز چندسکویی",
@@ -397,7 +390,8 @@ const fa: Dict = {
     "copy": "کپی ایمیل",
     "copied": "ایمیل کپی شد",
     "email": "ارسال ایمیل",
-    "call": "تماس"
+    "call": "تماس",
+    "big": "بیایید با هم بسازیم"
   },
   "footer": "© نفیسه طهرانی"
 };
@@ -425,8 +419,7 @@ const ar: Dict = {
   "hero": {
     "primary": "عرض المشاريع",
     "resume": "تنزيل السيرة الذاتية",
-    "based": "طهران، إيران",
-    "shots": "شاشات تمثيلية للوحة شراء الكهرباء وتطبيق رفاه الموظفين"
+    "hint": "مرّر المؤشر على الاسم أو المسه"
   },
   "stats": [
     {
@@ -463,9 +456,6 @@ const ar: Dict = {
   "work": {
     "title": "مشاريع مختارة",
     "lead": "ستة منتجات من عملي في دانا وضمن فرق البرمجيات المؤسسية.",
-    "note": "الشاشات إعادة تمثيل للواجهات ببيانات تجريبية، وليست لقطات من المنتجات الفعلية.",
-    "enlarge": "تكبير",
-    "close": "إغلاق",
     "items": [
       {
         "name": "منشئ مواقع متعدد المنصات",
@@ -597,7 +587,8 @@ const ar: Dict = {
     "copy": "نسخ البريد",
     "copied": "تم نسخ البريد",
     "email": "إرسال بريد",
-    "call": "اتصال"
+    "call": "اتصال",
+    "big": "لنعمل معاً"
   },
   "footer": "© نفيسة طهراني"
 };
