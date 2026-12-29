@@ -187,11 +187,10 @@ const en = {
   },
   "contact": {
     "title": "Contact",
-    "lead": "Available by email or phone for professional opportunities.",
+    "lead": "Available by email for professional opportunities.",
     "copy": "Copy email",
     "copied": "Email copied",
     "email": "Send email",
-    "call": "Call",
     "big": "Let’s work together"
   },
   "footer": "© Nafise Tehrani"
@@ -386,11 +385,10 @@ const fa: Dict = {
   },
   "contact": {
     "title": "راه‌های ارتباطی",
-    "lead": "برای فرصت‌های همکاری از طریق ایمیل یا تلفن در دسترس هستم.",
+    "lead": "برای فرصت‌های همکاری از طریق ایمیل در دسترس هستم.",
     "copy": "کپی ایمیل",
     "copied": "ایمیل کپی شد",
     "email": "ارسال ایمیل",
-    "call": "تماس",
     "big": "بیایید با هم بسازیم"
   },
   "footer": "© نفیسه طهرانی"
@@ -583,11 +581,10 @@ const ar: Dict = {
   },
   "contact": {
     "title": "التواصل",
-    "lead": "متاحة عبر البريد الإلكتروني أو الهاتف لفرص العمل.",
+    "lead": "متاحة عبر البريد الإلكتروني لفرص العمل.",
     "copy": "نسخ البريد",
     "copied": "تم نسخ البريد",
     "email": "إرسال بريد",
-    "call": "اتصال",
     "big": "لنعمل معاً"
   },
   "footer": "© نفيسة طهراني"

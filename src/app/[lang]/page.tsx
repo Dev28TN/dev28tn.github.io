@@ -157,7 +157,6 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           <div className="actions">
             <a className="btn" href={`mailto:${contact.email}`}>{t.contact.email}</a>
             <CopyEmail email={contact.email} copy={t.contact.copy} copied={t.contact.copied} />
-            <a className="btn ghost-btn" href={`tel:${contact.phone}`}>{t.contact.call} <bdi dir="ltr">{contact.phoneLabel}</bdi></a>
             {contact.linkedin && <a className="btn ghost-btn" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
           </div>
         </section>

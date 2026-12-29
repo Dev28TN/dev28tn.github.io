@@ -8,8 +8,6 @@ export const localeNames: Record<Locale, string> = { en: "English", fa: "فار�
 
 export const contact = {
   email: "tehrani.nafise2000@gmail.com",
-  phone: "+989027905998",
-  phoneLabel: "+98 902 790 5998",
   // Put the full profile URL here and the LinkedIn link appears in the contact section.
   linkedin: "",
   resume: "/Nafise_Tehrani_Resume.pdf",
