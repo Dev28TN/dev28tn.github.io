@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nafise Tehrani</title>
+<script>
+// Saved language first, then the browser's, then English.
+(function () {
+  var all = ["en", "fa", "ar"];
+  var saved = (document.cookie.match(/(?:^|; )lang=(\w+)/) || [])[1];
+  var list = [saved].concat(navigator.languages || [navigator.language]);
+  var lang = "en";
+  for (var i = 0; i < list.length; i++) {
+    var code = String(list[i] || "").slice(0, 2).toLowerCase();
+    if (all.indexOf(code) > -1) { lang = code; break; }
+  }
+  location.replace("/" + lang + "/" + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript>
+</head>
+<body><p><a href="/en/">English</a> · <a href="/fa/">فارسی</a> · <a href="/ar/">العربية</a></p></body>
+</html>
