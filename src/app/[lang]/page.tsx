@@ -10,7 +10,7 @@ import { SkillSphere } from "@/components/SkillSphere";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
-const keywords = ["AI", "ERP", "SignalR", "QR", "Excel", "Forms"];
+const keywords = ["AI", "ERP", "Stock", "Cash", "Sales", "SignalR", "QR", "Excel", "Forms"];
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
