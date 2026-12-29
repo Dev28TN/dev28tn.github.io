@@ -11,7 +11,8 @@ import { SkillSphere } from "@/components/SkillSphere";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
-const keywords = ["AI", "ERP", "Stock", "Cash", "Sales", "Deals", "CRM", "MFG", "SignalR", "QR", "Excel", "Forms"];
+// Each card's own name, set large behind it.
+const keywords = ["Site Builder", "Accounting", "Stock", "Cash", "Sales", "Contracts", "CRM", "Production", "Automation", "Welfare", "Electricity", "Legal"];
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -52,7 +53,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
             <h1>{t.name.join(" ")}</h1>
             <p className="role">{t.role}</p>
             <div className="ticker" dir="ltr" aria-hidden="true">
-              <ul>{["React", "Next.js", "TypeScript", "SignalR", "Ant Design", "React"].map((w, i) => <li key={i}>{w}</li>)}</ul>
+              <ul>{["React.js", "Next.js", "TypeScript", "ECMAScript", "React.js"].map((w, i) => <li key={i}>{w}</li>)}</ul>
             </div>
             <p className="intro">{t.intro}</p>
             <div className="actions">
@@ -98,13 +99,16 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           <ol className="deck">
             {t.work.items.map((p, i) => (
               <li className="card" key={p.name}>
-                <b className="word" aria-hidden="true" dir="ltr">{keywords[i]}</b>
+                <b className="word" aria-hidden="true" dir="ltr" style={{ "--len": Math.max(5, keywords[i].length) } as CSSProperties}>{keywords[i]}</b>
                 <div className="card-head">
                   <p className="org">{p.org}</p>
                   <h3>{p.name}</h3>
                   <p>{p.desc}</p>
                 </div>
-                <p className="more">{p.more}</p>
+                <div className="card-text">
+                  <p className="more">{p.more}</p>
+                  <p className="detail">{p.detail}</p>
+                </div>
                 <ul className="chips" dir="ltr">{p.stack.split(", ").map((x, k) => <li key={x} style={at(k)}>{x}</li>)}</ul>
               </li>
             ))}
@@ -150,15 +154,21 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
 
         <section id="contact" className="contact" data-spot>
           <div className="shout" data-scrub aria-hidden="true">
-            <p>{[0, 1, 2, 3].map((i) => <span key={i}>{t.contact.big}</span>)}</p>
+            <p>{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <span key={i}>{t.contact.big}</span>)}</p>
           </div>
-          <h2 data-reveal>{t.contact.title}</h2>
-          <p className="lead">{t.contact.lead}</p>
-          <a className="mail" data-magnet href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a>
-          <div className="actions">
-            <a className="btn" href={`mailto:${contact.email}`}>{t.contact.email}</a>
-            <CopyEmail email={contact.email} copy={t.contact.copy} copied={t.contact.copied} />
-            {contact.linkedin && <a className="btn ghost-btn" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+          <div className="contact-body">
+            <div>
+              <h2 data-reveal>{t.contact.title}</h2>
+              <p className="lead">{t.contact.lead}</p>
+            </div>
+            <div>
+              <a className="mail" data-magnet href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a>
+              <div className="actions">
+                <a className="btn" href={`mailto:${contact.email}`}>{t.contact.email}</a>
+                <CopyEmail email={contact.email} copy={t.contact.copy} copied={t.contact.copied} />
+                {contact.linkedin && <a className="btn ghost-btn" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+              </div>
+            </div>
           </div>
         </section>
       </main>

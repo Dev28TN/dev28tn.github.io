@@ -1,14 +1,14 @@
 /* Deep navy and paper, with a little brass. The product screens are always light, so they read as real software. */
 :root {
-  --bg: #f5f6fa;
-  --band: #ffffff;
-  --surface: #ffffff;
+  --bg: #ece4d3;
+  --band: #f3ecde;
+  --surface: #f8f3e8;
   --ink: #0b1634;
-  --muted: #505a77;
-  --line: #dbe0ec;
+  --muted: #49516a;
+  --line: #d6cab2;
   --accent: #1d3f8f;
   --on-accent: #ffffff;
-  --brass: #86601a;
+  --brass: #755213;
   --navy: #0c1445;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: light;
@@ -99,7 +99,7 @@ html { scroll-snap-type: y proximity; }
 .ticker { block-size: 1.6em; overflow: hidden; font-size: clamp(1.1rem, 1rem + 0.8vw, 1.6rem); font-weight: 700; color: var(--brass); margin-block: 0.25rem 1rem; }
 .ticker ul { animation: ticker 12s var(--ease) infinite; }
 .ticker li { block-size: 1.6em; line-height: 1.6; }
-@keyframes ticker { 0%, 15% { translate: 0 0; } 20%, 35% { translate: 0 -1.6em; } 40%, 55% { translate: 0 -3.2em; } 60%, 75% { translate: 0 -4.8em; } 80%, 95% { translate: 0 -6.4em; } 100% { translate: 0 -8em; } }
+@keyframes ticker { 0%, 19% { translate: 0 0; } 25%, 44% { translate: 0 -1.6em; } 50%, 69% { translate: 0 -3.2em; } 75%, 94% { translate: 0 -4.8em; } 100% { translate: 0 -6.4em; } }
 .intro { color: var(--muted); max-inline-size: 56ch; animation: rise 0.9s var(--ease) 0.65s both; }
 .hero .actions { flex-wrap: nowrap; justify-content: center; inline-size: min(26rem, 100%); animation: rise 0.9s var(--ease) 0.8s both; }
 .hero .btn { flex: 1; min-inline-size: 0; padding-inline: 0.6rem; white-space: nowrap; font-size: clamp(0.85rem, 3.9vw, 1.0625rem); }
@@ -193,7 +193,7 @@ h2 { font-size: clamp(2.4rem, 1.4rem + 4.5vw, 5rem); font-weight: 900; }
 /* Contact */
 .contact { position: relative; isolation: isolate; overflow: clip; padding: 3rem 1.25rem clamp(5rem, 10vw, 8rem); text-align: center; background: radial-gradient(60rem 30rem at 50% 115%, #3b4fc0, transparent 65%), var(--navy); }
 .shout { direction: ltr; margin-inline: -1.25rem; margin-block-end: 3rem; }
-.shout p { display: flex; inline-size: max-content; translate: calc(var(--p, 0.5) * -45%) 0; }
+.shout p { display: flex; inline-size: max-content; translate: calc(var(--p, 0.5) * -30%) 0; }
 .shout span { unicode-bidi: isolate; padding-inline: 1.5rem; font-size: clamp(3.5rem, 1rem + 11vw, 11rem); font-weight: 900; line-height: 1.45; white-space: nowrap; }
 .shout span:nth-child(even) { color: var(--brass); opacity: 0.45; }
 .contact .lead { margin-inline: auto; }
@@ -286,15 +286,35 @@ h2 { inline-size: fit-content; max-inline-size: 100%; background: linear-gradien
 }
 
 /* A small round logo on every skill tag */
-.skills bdi { display: inline-flex; align-items: center; gap: 0.4rem; padding-inline-start: 0.2rem; }
-.ico { flex: none; display: grid; place-items: center; inline-size: 1.2rem; aspect-ratio: 1; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
-.ico svg { inline-size: 0.75rem; block-size: 0.75rem; }
+.skills bdi { display: inline-flex; align-items: center; gap: 0.35rem; padding-inline-start: 0.55rem; }
+.ico { flex: none; display: grid; place-items: center; inline-size: 1.1rem; aspect-ratio: 1; }
+.ico svg { inline-size: 0.95rem; block-size: 0.95rem; }
 
-/* Desktop: more air between the contact details */
+
+/* Each card's name, sized to fit its card */
+.card { container-type: inline-size; }
+.word { font-size: min(9rem, calc(165cqi / var(--len, 6))); }
+.card .detail { display: none; }
+
 @media (min-width: 901px) {
-  .contact { padding-block: 3rem 6rem; }
-  .shout { margin-block-end: 4rem; }
-  .contact .lead { margin-block-start: 1.5rem; }
-  .mail { margin-block-start: 3rem; }
-  .contact .actions { margin-block-start: 3rem; gap: 1.25rem; }
+  /* Cards are as tall as their text, with no empty upper half */
+  .card { min-block-size: 0; grid-template-rows: auto auto; align-items: start; gap: 2rem 3.5rem; padding: 6.5rem 3rem 2.5rem; }
+  .card-head > p:last-child { font-size: 1.3rem; line-height: 1.9; }
+  .card .more, .card .detail { display: block; font-size: 1.05rem; line-height: 1.95; max-inline-size: 58ch; }
+  .card .detail { margin-block-start: 1rem; padding-block-start: 1rem; border-block-start: 1px solid rgb(255 255 255 / 0.2); color: rgb(246 247 253 / 0.86); }
+
+  /* Room around the figures and above the project deck */
+  .stats { margin-block: 7rem; padding-block-end: 1rem; }
+  #work > .lead { margin-block: 1.25rem 2rem; }
+  .deck { margin-block-start: 5rem; }
+
+  /* Contact: a roomy two-column panel */
+  .contact { padding-block: 3rem 7rem; }
+  .shout { margin-block-end: 4.5rem; }
+  .contact-body { inline-size: min(1100px, 100%); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; padding: 4rem; border-radius: 36px; border: 1px solid var(--line); background: rgb(255 255 255 / 0.05); text-align: start; }
+  .contact-body h2 { margin-inline: 0; }
+  .contact-body .lead { margin: 1.5rem 0 0; font-size: 1.15rem; line-height: 2; }
+  .contact-body > div:last-child { text-align: center; }
+  .mail { margin-block-start: 0; }
+  .contact .actions { margin-block-start: 2.5rem; gap: 1.25rem; }
 }

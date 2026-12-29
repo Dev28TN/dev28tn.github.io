@@ -4,25 +4,11 @@ import {
 } from "simple-icons";
 
 // Rendered on the server, so only the icons in use reach the page.
-const logos: Record<string, { path: string; hex: string }> = {
-  "JavaScript (ES6+)": { path: siJavascript.path, hex: "B8A000" },
-  TypeScript: siTypescript,
-  React: { path: siReact.path, hex: "1597BD" },
-  "Next.js": siNextdotjs,
-  HTML5: siHtml5,
-  CSS3: siCss,
-  Sass: siSass,
-  "Tailwind CSS": siTailwindcss,
-  "Ant Design": siAntdesign,
-  "Ant Design Form": siAntdesign,
-  MUI: siMui,
-  PWA: siPwa,
-  i18next: siI18next,
-  "TanStack Query": siReactquery,
-  Axios: siAxios,
-  "React Hook Form": siReacthookform,
-  Zod: siZod,
-  Claude: siClaude,
+const logos: Record<string, { path: string }> = {
+  "JavaScript (ES6+)": siJavascript, TypeScript: siTypescript, React: siReact, "Next.js": siNextdotjs,
+  HTML5: siHtml5, CSS3: siCss, Sass: siSass, "Tailwind CSS": siTailwindcss,
+  "Ant Design": siAntdesign, "Ant Design Form": siAntdesign, MUI: siMui, PWA: siPwa, i18next: siI18next,
+  "TanStack Query": siReactquery, Axios: siAxios, "React Hook Form": siReacthookform, Zod: siZod, Claude: siClaude,
 };
 
 /** Line drawings for the skills that are ideas rather than products. */
@@ -67,9 +53,9 @@ export function SkillIcon({ name }: { name: string }) {
     <i className="ico" aria-hidden="true">
       <svg viewBox="0 0 24 24">
         {logo ? (
-          <path d={logo.path} fill={`#${logo.hex}`} />
+          <path d={logo.path} fill="currentColor" />
         ) : (
-          <path d={glyphs[ideas[name] ?? "spark"]} fill="none" stroke="#1d3f8f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={glyphs[ideas[name] ?? "spark"]} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         )}
       </svg>
     </i>
