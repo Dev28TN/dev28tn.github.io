@@ -2,10 +2,15 @@
 
 import { useEffect, useRef } from "react";
 
-type Dot = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; u: number };
+type Dot = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; c: string };
 
-/** Gradient colours; the first is repeated at the end so the loop has no seam. */
-const colours = ["#8fb6ff", "#b28cff", "#f4a0d6", "#ffd38a", "#f4f6fc"];
+/** Blue to white to gold across the name, with no hard edges. */
+function blend(t: number) {
+  const stops = [[143, 182, 255], [244, 246, 252], [240, 198, 116]];
+  const at = Math.min(1, Math.max(0, t)) * (stops.length - 1);
+  const i = Math.min(Math.floor(at), stops.length - 2);
+  return `rgb(${stops[i].map((v, n) => Math.round(v + (stops[i + 1][n] - v) * (at - i))).join(",")})`;
+}
 
 /**
  * The hero name drawn as thousands of particles. The real heading stays in the
@@ -28,40 +33,44 @@ export function NameField() {
     let alive = true;
     let visible = true;
     const pointer = { x: -999, y: -999 };
+    // Phones have no hover, so an invisible pointer crosses the name every few seconds.
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const name = { x: 0, y: 0, width: 0 };
 
     const tick = (time: number) => {
       frame = 0;
+      let { x, y } = pointer;
+      let reach = 90;
+      if (touch && x === -999) {
+        const k = (time % 4500) / 1600;
+        if (k < 1) {
+          x = name.x + name.width * (1.1 - 1.2 * k);
+          y = name.y + Math.sin(k * Math.PI * 3) * 14;
+          reach = 48;
+        }
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // One moving gradient and one fill for all particles keeps each frame cheap.
-      const w = canvas.clientWidth;
-      const shift = (time / 6000) % 1;
-      const paint = ctx.createLinearGradient((shift - 1) * w, 0, (shift + 1) * w, w * 0.12);
-      for (let i = 0; i <= colours.length * 2; i++) paint.addColorStop(i / (colours.length * 2), colours[i % colours.length]);
-      ctx.fillStyle = paint;
-      ctx.beginPath();
-      // Every few seconds a wave crosses the name and lifts it, with or without a pointer.
-      const sweep = ((time % 5200) / 1800) * 1.4 - 0.2;
-      const size = width < 700 ? 2.15 : 3;
+      let moving = false;
+      const size = width < 700 ? 2.2 : 3;
       for (const d of dots) {
-        const dx = d.x - pointer.x, dy = d.y - pointer.y;
+        const dx = d.x - x, dy = d.y - y;
         const near = dx * dx + dy * dy;
-        if (near < 8100) {
-          const push = (1 - near / 8100) * 5;
+        if (near < reach * reach) {
+          const push = (1 - near / (reach * reach)) * 5;
           const len = Math.sqrt(near) || 1;
           d.vx += (dx / len) * push;
           d.vy += (dy / len) * push;
         }
         d.vx = (d.vx + (d.tx - d.x) * 0.035) * 0.86;
         d.vy = (d.vy + (d.ty - d.y) * 0.035) * 0.86;
-        const gap = d.u - sweep;
-        if (gap > -0.05 && gap < 0.05) d.vy -= (0.05 - Math.abs(gap)) * 14;
         d.x += d.vx;
         d.y += d.vy;
-        ctx.rect(d.x, d.y, size, size);
+        if (Math.abs(d.vx) + Math.abs(d.vy) > 0.04) moving = true;
+        ctx.fillStyle = d.c;
+        ctx.fillRect(d.x, d.y, size, size);
       }
-      ctx.fill();
-      // Runs only while the hero is on screen.
-      if (visible) wake();
+      // Sleep once everything has settled; any touch wakes it again.
+      if ((moving || touch) && visible) wake();
     };
     const wake = () => {
       frame ||= requestAnimationFrame(tick);
@@ -91,14 +100,18 @@ export function NameField() {
       pen.fillText(title.textContent ?? "", at.left - box.left + at.width / 2, at.top - box.top + at.height / 2);
       const { data } = pen.getImageData(0, 0, draft.width, draft.height);
 
-      const step = box.width < 700 ? 2 : 4;
+      const step = box.width < 700 ? 3 : 4;
+      name.x = at.left - box.left;
+      name.y = at.top - box.top + at.height / 2;
+      name.width = at.width;
       const next: Dot[] = [];
       for (let y = 0; y < draft.height; y += step) {
         for (let x = 0; x < draft.width; x += step) {
           if (data[(y * draft.width + x) * 4 + 3] < 140) continue;
           const t = (x - (at.left - box.left)) / at.width;
+          const c = blend(t);
           const old = dots[next.length];
-          next.push({ x: old?.x ?? Math.random() * box.width, y: old?.y ?? Math.random() * box.height, vx: 0, vy: 0, tx: x, ty: y, u: Math.min(0.999, Math.max(0, t)) });
+          next.push({ x: old?.x ?? Math.random() * box.width, y: old?.y ?? Math.random() * box.height, vx: 0, vy: 0, tx: x, ty: y, c });
         }
       }
       dots = next;

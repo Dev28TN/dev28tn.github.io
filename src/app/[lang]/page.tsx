@@ -6,6 +6,7 @@ import { dictionaries, skillSets } from "@/i18n/dictionaries";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Effects } from "@/components/Effects";
 import { NameField } from "@/components/NameField";
+import { SkillIcon } from "@/components/SkillIcon";
 import { SkillSphere } from "@/components/SkillSphere";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -51,7 +52,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
             <h1>{t.name.join(" ")}</h1>
             <p className="role">{t.role}</p>
             <div className="ticker" dir="ltr" aria-hidden="true">
-              <ul>{["React", "Next.js", "TypeScript", "SignalR", "Ant Design", "Claude", "React"].map((w, i) => <li key={i}>{w}</li>)}</ul>
+              <ul>{["React", "Next.js", "TypeScript", "SignalR", "Ant Design", "React"].map((w, i) => <li key={i}>{w}</li>)}</ul>
             </div>
             <p className="intro">{t.intro}</p>
             <div className="actions">
@@ -102,9 +103,8 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                   <p className="org">{p.org}</p>
                   <h3>{p.name}</h3>
                   <p>{p.desc}</p>
-                  <p className="more">{p.more}</p>
                 </div>
-                <ul className="points">{p.points.map((x, k) => <li key={x} style={at(k)}>{x}</li>)}</ul>
+                <p className="more">{p.more}</p>
                 <ul className="chips" dir="ltr">{p.stack.split(", ").map((x, k) => <li key={x} style={at(k)}>{x}</li>)}</ul>
               </li>
             ))}
@@ -142,7 +142,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
             {t.skills.groups.map((group, g) => (
               <div key={group} data-reveal>
                 <dt>{group}</dt>
-                <dd>{skillSets[g].map((x, i) => <bdi key={x} style={at(i)}>{x}</bdi>)}</dd>
+                <dd>{skillSets[g].map((x, i) => <bdi key={x} dir="ltr" style={at(i)}><SkillIcon name={x} />{x}</bdi>)}</dd>
               </div>
             ))}
           </dl>

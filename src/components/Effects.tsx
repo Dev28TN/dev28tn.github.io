@@ -56,10 +56,9 @@ export function Effects({ lang }: { lang: string }) {
     );
     all("[data-reveal]").forEach((el) => seen.observe(el));
 
-    const top = document.querySelector(".top");
+    const bar = document.querySelector<HTMLElement>(".progress");
     const scrubbed = all("[data-scrub]");
     const cards = all(".card");
-    let last = scrollY;
     let frame = 0;
     // Each value glides towards where the scroll says it should be.
     const glide = still ? 1 : 0.09;
@@ -75,7 +74,7 @@ export function Effects({ lang }: { lang: string }) {
     const paint = () => {
       frame = 0;
       const h = innerHeight;
-      root.style.setProperty("--page", String(clamp(scrollY / (root.scrollHeight - h))));
+      bar?.style.setProperty("--page", String(clamp(scrollY / (root.scrollHeight - h))));
       // Read everything first, then write, to avoid repeated layout.
       const progress = scrubbed.map((el) => {
         const box = el.getBoundingClientRect();
@@ -96,11 +95,6 @@ export function Effects({ lang }: { lang: string }) {
         card.dataset.cover = cover;
         card.style.setProperty("--cover", cover);
       });
-      // On phones the menu folds to its links while scrolling down (see .top.compact).
-      if (Math.abs(scrollY - last) >= 8) {
-        top?.classList.toggle("compact", scrollY > last && scrollY > 120);
-        last = scrollY;
-      }
       if (gliding) queue();
     };
     const queue = () => {
