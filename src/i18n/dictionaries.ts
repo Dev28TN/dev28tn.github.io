@@ -134,7 +134,7 @@ const en = {
     "now": "Present",
     "jobs": [
       {
-        "when": "Oct 2026 – Present",
+        "when": "Nov 2026 – Present",
         "org": "Dana",
         "role": "Front-End Team Lead Developer",
         "points": [
@@ -147,7 +147,7 @@ const en = {
         ]
       },
       {
-        "when": "Jun 2023 – Oct 2026",
+        "when": "Jun 2023 – Nov 2026",
         "org": "BehinehSazan",
         "role": "Front-End Developer (full-time)",
         "points": [
@@ -332,7 +332,7 @@ const fa: Dict = {
     "now": "اکنون",
     "jobs": [
       {
-        "when": "مهر ۱۴۰۵ تا اکنون",
+        "when": "آبان ۱۴۰۵ تا اکنون",
         "org": "دانا",
         "role": "لید تیم توسعه‌ی فرانت‌اند",
         "points": [
@@ -345,7 +345,7 @@ const fa: Dict = {
         ]
       },
       {
-        "when": "خرداد ۱۴۰۲ تا مهر ۱۴۰۵",
+        "when": "خرداد ۱۴۰۲ تا آبان ۱۴۰۵",
         "org": "بهینه‌سازان",
         "role": "توسعه‌دهنده‌ی فرانت‌اند (تمام‌وقت)",
         "points": [
@@ -528,7 +528,7 @@ const ar: Dict = {
     "now": "حتى الآن",
     "jobs": [
       {
-        "when": "أكتوبر 2026 – حتى الآن",
+        "when": "نوفمبر 2026 – حتى الآن",
         "org": "دانا",
         "role": "قائدة فريق تطوير الواجهات الأمامية",
         "points": [
@@ -541,7 +541,7 @@ const ar: Dict = {
         ]
       },
       {
-        "when": "يونيو 2023 – أكتوبر 2026",
+        "when": "يونيو 2023 – نوفمبر 2026",
         "org": "بهينه سازان",
         "role": "مطوّرة واجهات أمامية (دوام كامل)",
         "points": [
