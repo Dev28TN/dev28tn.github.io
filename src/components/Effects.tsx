@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-/** Page-wide motion: scroll scrubbing, stacked cards, reveals, counters, cursor and magnets. */
+/** Page-wide motion: scroll scrubbing, stacked cards, reveals, counters and magnets. */
 export function Effects({ lang }: { lang: string }) {
   useEffect(() => {
     document.cookie = `lang=${lang};path=/;max-age=31536000;samesite=lax`;
@@ -61,6 +61,16 @@ export function Effects({ lang }: { lang: string }) {
     const cards = all(".card");
     let last = scrollY;
     let frame = 0;
+    // Each value glides towards where the scroll says it should be.
+    const glide = still ? 1 : 0.09;
+    const shown = new Map<HTMLElement, number>();
+    const ease = (el: HTMLElement, name: string, target: number) => {
+      const now = shown.get(el) ?? target;
+      const next = Math.abs(target - now) < 0.001 ? target : now + (target - now) * glide;
+      shown.set(el, next);
+      el.style.setProperty(name, next.toFixed(4));
+      return next !== target;
+    };
     const paint = () => {
       frame = 0;
       const h = innerHeight;
@@ -73,24 +83,49 @@ export function Effects({ lang }: { lang: string }) {
           : clamp((h - box.top) / (h + box.height));
       });
       const boxes = cards.map((c) => c.getBoundingClientRect());
-      scrubbed.forEach((el, i) => el.style.setProperty("--p", progress[i].toFixed(4)));
+      let gliding = false;
+      scrubbed.forEach((el, i) => {
+        if (el.classList.contains("card")) return;
+        gliding = ease(el, "--p", progress[i]) || gliding;
+      });
       cards.forEach((card, i) => {
         const next = boxes[i + 1];
         const cover = next ? clamp((boxes[i].bottom - next.top) / boxes[i].height) : 0;
-        card.style.setProperty("--cover", cover.toFixed(3));
+        gliding = ease(card, "--cover", cover) || gliding;
+        const at = scrubbed.indexOf(card);
+        card.style.setProperty("--p", progress[at].toFixed(4));
       });
       // On phones the menu folds to its links while scrolling down (see .top.compact).
       if (Math.abs(scrollY - last) >= 8) {
         top?.classList.toggle("compact", scrollY > last && scrollY > 120);
         last = scrollY;
       }
+      if (gliding) queue();
     };
     const queue = () => {
       frame ||= requestAnimationFrame(paint);
     };
+    // Cards are sticky, so invisible markers give the scroll a place to settle on each.
+    const deck = document.querySelector(".deck");
+    const marks = cards.map(() => {
+      const mark = document.createElement("li");
+      mark.className = "snap";
+      mark.setAttribute("aria-hidden", "true");
+      deck?.append(mark);
+      return mark;
+    });
     // A card taller than the window must scroll to its end before it sticks.
     const fit = () => {
-      cards.forEach((card, i) => card.style.setProperty("--top", `${Math.min(92 + i * 14, innerHeight - card.offsetHeight - 12)}px`));
+      const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const gap = deck ? parseFloat(getComputedStyle(deck).rowGap) || 0 : 0;
+      let offset = 0;
+      cards.forEach((card, i) => {
+        const stick = Math.min(92 + i * 14, innerHeight - card.offsetHeight - 12);
+        card.style.setProperty("--top", `${stick}px`);
+        marks[i].style.top = `${offset}px`;
+        marks[i].style.scrollMarginTop = `${stick - padding}px`;
+        offset += card.offsetHeight + gap;
+      });
       queue();
     };
     addEventListener("scroll", queue, { passive: true });
@@ -98,15 +133,9 @@ export function Effects({ lang }: { lang: string }) {
     document.fonts.ready.then(fit);
     fit();
 
-    const cursor = document.querySelector<HTMLElement>(".cursor");
     let magnet: HTMLElement | null = null;
     const move = (e: PointerEvent) => {
       const target = e.target as Element;
-      if (cursor) {
-        cursor.style.translate = `${e.clientX}px ${e.clientY}px`;
-        cursor.classList.add("on");
-        cursor.classList.toggle("big", !!target.closest("a, button, .sphere, .hero h1"));
-      }
       const zone = target.closest<HTMLElement>("[data-spot]");
       if (zone) {
         const box = zone.getBoundingClientRect();
@@ -129,6 +158,7 @@ export function Effects({ lang }: { lang: string }) {
       spy.disconnect();
       seen.disconnect();
       cancelAnimationFrame(frame);
+      marks.forEach((m) => m.remove());
       removeEventListener("scroll", queue);
       removeEventListener("resize", fit);
       removeEventListener("pointermove", move);
@@ -138,7 +168,6 @@ export function Effects({ lang }: { lang: string }) {
   return (
     <>
       <div className="progress" aria-hidden="true" />
-      <div className="cursor" aria-hidden="true" />
     </>
   );
 }

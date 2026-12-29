@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { contact, isLocale, localeNames, locales } from "@/i18n/config";
 import { dictionaries, skillSets } from "@/i18n/dictionaries";
@@ -22,7 +23,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       <a className="skip" href="#main">{t.nav.skip}</a>
       <header className="top">
         <a className="brand" href="#main" aria-label={t.name.join(" ")}>
-          <span>{t.name[0][0]}</span>
+          <Image src="/avatar.webp" alt="" width={48} height={48} unoptimized priority />
         </a>
         <nav>
           {sections.map((s) => <a key={s} href={`#${s}`}>{t.nav[s]}</a>)}

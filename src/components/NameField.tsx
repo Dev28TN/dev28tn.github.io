@@ -30,7 +30,7 @@ export function NameField() {
       frame = 0;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       let moving = false;
-      const size = width < 700 ? 1.8 : 2.8;
+      const size = width < 700 ? 2.15 : 3;
       for (const d of dots) {
         const dx = d.x - pointer.x, dy = d.y - pointer.y;
         const near = dx * dx + dy * dy;
