@@ -2,22 +2,10 @@
 
 import { useEffect } from "react";
 
-/** Page-wide behaviour: scroll reveals, pointer glow and remembering the language. */
+/** Page-wide behaviour: the menu follows the reader and the language is remembered. */
 export function Effects({ lang }: { lang: string }) {
   useEffect(() => {
     document.cookie = `lang=${lang};path=/;max-age=31536000;samesite=lax`;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px" },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
     // Keep the sticky menu in step with the section on screen.
     const spy = new IntersectionObserver(
@@ -42,29 +30,9 @@ export function Effects({ lang }: { lang: string }) {
     };
     addEventListener("scroll", fold, { passive: true });
 
-    let frame = 0;
-    const move = (e: PointerEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const zone = (e.target as Element).closest?.<HTMLElement>("[data-glow]");
-        if (!zone) return;
-        const box = zone.getBoundingClientRect();
-        zone.style.setProperty("--x", `${e.clientX - box.left}px`);
-        zone.style.setProperty("--y", `${e.clientY - box.top}px`);
-        // -1 to 1 from the middle, used to tilt the hero screen.
-        zone.style.setProperty("--tx", String(((e.clientX - box.left) / box.width) * 2 - 1));
-        zone.style.setProperty("--ty", String(((e.clientY - box.top) / box.height) * 2 - 1));
-      });
-    };
-    const fine = matchMedia("(pointer: fine)").matches;
-    if (fine) addEventListener("pointermove", move, { passive: true });
-
     return () => {
-      io.disconnect();
       spy.disconnect();
       removeEventListener("scroll", fold);
-      cancelAnimationFrame(frame);
-      removeEventListener("pointermove", move);
     };
   }, [lang]);
 

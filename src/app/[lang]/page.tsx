@@ -1,14 +1,11 @@
-import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { contact, isLocale, localeNames, locales } from "@/i18n/config";
 import { dictionaries, skillSets } from "@/i18n/dictionaries";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Effects } from "@/components/Effects";
-import { Studio } from "@/components/Studio";
+import { Phone, Shot } from "@/components/Shot";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Work } from "@/components/Work";
-
-const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -19,8 +16,6 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <a className="skip" href="#main">{t.nav.skip}</a>
-      <div className="progress" aria-hidden="true" />
-
       <header className="top">
         <a className="brand" href="#main" aria-label={t.name.join(" ")}>
           <span>{t.name[0][0]}</span>
@@ -44,56 +39,41 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       </header>
 
       <main id="main">
-        <section className="hero" data-glow>
-          <div className="girih" aria-hidden="true" />
-          <div className="hero-copy">
-            <h1>
-              {t.name.map((word, i) => (
-                <span className="word" key={word}><span style={at(i)}>{word} </span></span>
-              ))}
-            </h1>
-            <p className="role">{t.role}</p>
-            <p className="intro">{t.intro}</p>
-            <div className="actions">
-              <a className="btn" href="#work">{t.hero.primary}</a>
-              <a className="btn ghost-btn" href={contact.resume} download>{t.hero.resume}</a>
+        <section className="hero">
+          <div className="hero-in">
+            <h1>{t.name.join(" ")}</h1>
+            <div className="hero-text">
+              <p className="role">{t.role}</p>
+              <p className="intro">{t.intro}</p>
+              <div className="actions">
+                <a className="btn" href="#work">{t.hero.primary}</a>
+                <a className="btn ghost-btn" href={contact.resume} download>{t.hero.resume}</a>
+              </div>
             </div>
-            <p className="based"><i aria-hidden="true" />{t.hero.based}</p>
             <dl className="stats">
-              {t.stats.map((s, i) => (
-                <div key={s.label} style={at(i)}>
+              {t.stats.map((s) => (
+                <div key={s.label}>
                   <dt>{s.label}</dt>
                   <dd><bdi dir="ltr">{s.value}</bdi></dd>
                 </div>
               ))}
             </dl>
           </div>
-          <div className="stage">
-            <div className="tilt">
-              <Studio studio={t.studio} mock={t.mock} prompts={t.prompts} />
-              <ul className="floats" aria-hidden="true" dir="ltr">
-                {["React", "TypeScript", "Next.js", "SignalR"].map((c, i) => <li key={c} style={at(i)}>{c}</li>)}
-              </ul>
+          <div className="stage" role="img" aria-label={t.hero.shots}>
+            <div className="window">
+              <div className="chrome" aria-hidden="true"><i /><i /><i /></div>
+              <Shot index={4} />
             </div>
+            <Phone />
           </div>
         </section>
 
-        <div className="marquee" aria-hidden="true" dir="ltr">
-          {[skillSets[0], skillSets[3]].map((set, row) => (
-            <div className="track" key={row}>
-              {[0, 1].map((copy) => (
-                <ul key={copy}>{set.map((s) => <li key={s}>{s}</li>)}</ul>
-              ))}
-            </div>
-          ))}
-        </div>
-
         <section className="about wrap">
-          <h2 data-reveal="wipe">{t.about.title}</h2>
-          <p className="lead">{t.about.lead}</p>
+          <h2>{t.about.title}</h2>
+          <p className="statement">{t.about.lead}</p>
           <div className="principles">
-            {t.about.points.map((p, i) => (
-              <article key={p.t} data-reveal="snap" data-glow style={at(i)}>
+            {t.about.points.map((p) => (
+              <article key={p.t}>
                 <h3>{p.t}</h3>
                 <p>{p.d}</p>
               </article>
@@ -102,16 +82,17 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section id="work" className="wrap">
-          <h2 data-reveal="wipe">{t.work.title}</h2>
+          <h2>{t.work.title}</h2>
           <p className="lead">{t.work.lead}</p>
-          <Work items={t.work.items} mock={t.mock} />
+          <Work work={t.work} />
+          <p className="note">{t.work.note}</p>
         </section>
 
         <section id="path" className="wrap">
-          <h2 data-reveal="wipe">{t.path.title}</h2>
+          <h2>{t.path.title}</h2>
           <ol className="timeline">
             {t.path.jobs.map((j) => (
-              <li key={j.org} data-reveal="slide">
+              <li key={j.org}>
                 <p className="when">{j.when}</p>
                 <div>
                   <h3>{j.role}</h3>
@@ -120,7 +101,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                 </div>
               </li>
             ))}
-            <li data-reveal="slide">
+            <li>
               <p className="when">{t.path.education.when}</p>
               <div>
                 <h3>{t.path.education.role}</h3>
@@ -132,21 +113,19 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section id="skills" className="wrap">
-          <h2 data-reveal="wipe">{t.skills.title}</h2>
-          <div className="toolbox">
+          <h2>{t.skills.title}</h2>
+          <dl className="skills">
             {t.skills.groups.map((group, g) => (
-              <div className="group" key={group} data-reveal="scatter">
-                <h3>{group}</h3>
-                <ul>
-                  {skillSets[g].map((s, i) => <li key={s} style={at(i)}><bdi>{s}</bdi></li>)}
-                </ul>
+              <div key={group}>
+                <dt>{group}</dt>
+                <dd>{skillSets[g].map((x) => <bdi key={x}>{x}</bdi>)}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
-        <section id="contact" className="contact" data-glow>
-          <h2 data-reveal="wipe">{t.contact.title}</h2>
+        <section id="contact" className="contact">
+          <h2>{t.contact.title}</h2>
           <p className="lead">{t.contact.lead}</p>
           <a className="mail" href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a>
           <div className="actions">

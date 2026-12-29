@@ -10,7 +10,7 @@ const en = {
     "Tehrani"
   ],
   "role": "Front-End Team Lead Developer",
-  "intro": "Over four years of experience developing enterprise web applications and business platforms with React, Next.js and TypeScript.",
+  "intro": "I develop enterprise web applications with React, Next.js and TypeScript. For more than four years my work has centred on ERP modules, administration panels and real-time systems.",
   "nav": {
     "work": "Projects",
     "path": "Experience",
@@ -23,7 +23,8 @@ const en = {
   "hero": {
     "primary": "View projects",
     "resume": "Download résumé",
-    "based": "Tehran, Iran"
+    "based": "Tehran, Iran",
+    "shots": "Representative screens of the electricity purchasing dashboard and the employee welfare app"
   },
   "stats": [
     {
@@ -39,144 +40,99 @@ const en = {
       "label": "companies"
     }
   ],
-  "studio": {
-    "label": "Illustrations of the selected projects",
-    "build": "Loading",
-    "ready": "Project",
-    "note": "Illustrative screens, not product screenshots"
-  },
   "about": {
     "title": "Professional summary",
-    "lead": "Front-End Team Lead Developer experienced in ERP modules, enterprise administration panels, employee welfare platforms and real-time business applications, with a strong focus on usability, maintainability and responsive interfaces.",
+    "lead": "I currently lead front-end development at Dana. I am responsible for interface implementation, technical decisions and delivery, and I care about products that are clear to use and straightforward to maintain.",
     "points": [
       {
         "t": "Enterprise systems",
-        "d": "ERP modules including financial accounting, office automation, employee welfare, cartable and legal management, with administration and user panels."
+        "d": "Financial accounting, office automation, employee welfare, cartable and legal management modules, each with administrator and user panels."
       },
       {
-        "t": "Front-end leadership",
-        "d": "Ownership of user interface implementation, technical decisions and delivery, including UI/UX analysis through to implementation."
+        "t": "Technical leadership",
+        "d": "I take work from UI/UX analysis to release and remain accountable for the decisions made along the way."
       },
       {
-        "t": "AI-assisted development",
-        "d": "Daily use of Claude and Codex with precise, well-scoped prompts, followed by review of generated code for quality, performance and maintainability."
+        "t": "Working with AI",
+        "d": "I use Claude and Codex every day with precisely scoped instructions, and review the resulting code for quality, performance and maintainability before release."
       }
     ]
   },
   "work": {
     "title": "Selected projects",
-    "lead": "Products developed at Dana and in enterprise software teams.",
+    "lead": "Six products from my work at Dana and in enterprise software teams.",
+    "note": "The screens are representative recreations with sample data, not captures of the live products.",
+    "enlarge": "Enlarge",
+    "close": "Close",
     "items": [
       {
         "name": "Multiplatform website builder",
         "org": "Dana",
-        "desc": "An application that generates websites, developed with Claude and Codex using a vibe coding approach. The product is in active development and maintenance.",
-        "tags": [
-          "Claude",
-          "Codex",
-          "Multiplatform"
-        ]
+        "desc": "An application for creating websites, which I built with Claude and Codex and continue to develop.",
+        "points": [
+          "Design, implementation and refactoring carried out with AI tools",
+          "Generated code reviewed before every release",
+          "Ongoing development and maintenance"
+        ],
+        "stack": "Claude, Codex, AI-assisted development"
       },
       {
         "name": "Financial accounting",
         "org": "ERP module",
-        "desc": "Management of accounting documents, fiscal periods, detailed accounts, cost centers and document workflows, with server data handled through React Query and Axios.",
-        "tags": [
-          "React Query",
-          "Axios",
-          "Ant Design"
-        ]
+        "desc": "The accounting section of an enterprise resource planning system, where accuracy and a clear document workflow matter most.",
+        "points": [
+          "Accounting documents and their approval workflow",
+          "Fiscal periods, detailed accounts and cost centres",
+          "Server data managed with React Query and Axios"
+        ],
+        "stack": "React, TypeScript, Ant Design, React Query, Axios"
       },
       {
         "name": "Office automation",
         "org": "ERP module",
-        "desc": "Cartable for incoming, outgoing and internal letters and the secretariat; document archiving in folders with preview, copy and edit; digital signature and SignalR notifications.",
-        "tags": [
-          "SignalR",
-          "Digital signature",
-          "Archive"
-        ]
+        "desc": "Official correspondence and document archiving for the organisation, from the cartable to the secretariat.",
+        "points": [
+          "Incoming, outgoing and internal letters",
+          "Folder-based archive with preview, copy and edit",
+          "Digital signature and SignalR notifications"
+        ],
+        "stack": "React, TypeScript, SignalR"
       },
       {
         "name": "Employee welfare platform",
         "org": "Bonyad Mostazafan Foundation",
-        "desc": "Hotel reservation and accommodation management, services, a shopping cart with QR codes, administration and user panels, and real-time request notifications.",
-        "tags": [
-          "QR codes",
-          "Real-time",
-          "Reservation"
-        ]
+        "desc": "A platform through which employees book accommodation and use welfare services.",
+        "points": [
+          "Hotel reservation and accommodation management",
+          "Services and a shopping cart with QR codes",
+          "Administrator and user panels with real-time request alerts"
+        ],
+        "stack": "React, TypeScript, SignalR, QR codes"
       },
       {
-        "name": "Bargh application",
+        "name": "Electricity purchasing system",
         "org": "Electricity account management",
-        "desc": "Administration and user panels for electricity accounts and purchases, approval, cancellation and pricing workflows, dashboards, access management and Excel export.",
-        "tags": [
-          "Dashboards",
-          "Access management",
+        "desc": "Management of electricity accounts and purchases, with separate panels for administrators and users.",
+        "points": [
+          "Approval, cancellation and pricing workflows",
+          "Dashboards and access management",
           "Excel export"
-        ]
+        ],
+        "stack": "React, TypeScript, Excel export"
       },
       {
         "name": "Legal platform",
         "org": "Legal case management",
-        "desc": "Lawyer registration and profile management, secure workflows for personal and professional information, form validation and case management features.",
-        "tags": [
-          "Forms",
-          "Validation",
-          "Security"
-        ]
+        "desc": "A platform for registering lawyers and managing their profiles and cases.",
+        "points": [
+          "Lawyer registration and profile management",
+          "Protected handling of personal and professional data",
+          "Form validation and case management"
+        ],
+        "stack": "React, TypeScript, form validation"
       }
     ]
   },
-  "mock": {
-    "builder": {
-      "title": "New website",
-      "a": "Header",
-      "b": "Gallery",
-      "c": "Publish"
-    },
-    "ledger": {
-      "title": "Accounting documents",
-      "a": "Account",
-      "b": "Debit",
-      "c": "Credit",
-      "d": "Balanced"
-    },
-    "mail": {
-      "title": "Cartable",
-      "a": "Incoming",
-      "b": "Outgoing",
-      "c": "Secretariat",
-      "d": "Signed"
-    },
-    "hotel": {
-      "title": "Reserve a stay",
-      "a": "Room",
-      "b": "Cart",
-      "c": "Booked"
-    },
-    "energy": {
-      "title": "Consumption",
-      "a": "Purchases",
-      "b": "Approve",
-      "c": "Pending"
-    },
-    "legal": {
-      "title": "Lawyer profile",
-      "a": "Full name",
-      "b": "License",
-      "c": "Verified"
-    }
-  },
-  "prompts": [
-    "Multiplatform website builder",
-    "Financial accounting module",
-    "Office automation module",
-    "Employee welfare platform",
-    "Bargh application",
-    "Legal platform"
-  ],
   "path": {
     "title": "Work experience",
     "now": "Present",
@@ -248,15 +204,15 @@ export type Dict = typeof en;
 
 const fa: Dict = {
   "meta": {
-    "title": "نفیسه تهرانی | لید تیم توسعه‌ی فرانت‌اند",
-    "description": "رزومه‌ی نفیسه تهرانی، لید تیم توسعه‌ی فرانت‌اند: ماژول‌های ERP، پنل‌های مدیریت و سامانه‌های سازمانی بلادرنگ با React، Next.js و TypeScript."
+    "title": "نفیسه طهرانی | لید تیم توسعه‌ی فرانت‌اند",
+    "description": "رزومه‌ی نفیسه طهرانی، لید تیم توسعه‌ی فرانت‌اند: ماژول‌های ERP، پنل‌های مدیریت و سامانه‌های سازمانی بلادرنگ با React، Next.js و TypeScript."
   },
   "name": [
     "نفیسه",
-    "تهرانی"
+    "طهرانی"
   ],
   "role": "لید تیم توسعه‌ی فرانت‌اند",
-  "intro": "بیش از چهار سال سابقه در توسعه‌ی وب‌اپلیکیشن‌های سازمانی و سامانه‌های کسب‌وکار با React، Next.js و TypeScript.",
+  "intro": "وب‌اپلیکیشن‌های سازمانی را با React، Next.js و TypeScript توسعه می‌دهم. در بیش از چهار سال گذشته، تمرکز کارم بر ماژول‌های ERP، پنل‌های مدیریتی و سامانه‌های بلادرنگ بوده است.",
   "nav": {
     "work": "پروژه‌ها",
     "path": "سوابق کاری",
@@ -269,7 +225,8 @@ const fa: Dict = {
   "hero": {
     "primary": "مشاهده‌ی پروژه‌ها",
     "resume": "دانلود رزومه",
-    "based": "تهران، ایران"
+    "based": "تهران، ایران",
+    "shots": "نمای نمونه از داشبورد خرید برق و اپلیکیشن رفاهی کارکنان"
   },
   "stats": [
     {
@@ -285,144 +242,99 @@ const fa: Dict = {
       "label": "محل همکاری"
     }
   ],
-  "studio": {
-    "label": "تصاویر نمادین پروژه‌های منتخب",
-    "build": "در حال نمایش",
-    "ready": "پروژه",
-    "note": "تصاویر نمادین‌اند و اسکرین‌شات محصول نیستند"
-  },
   "about": {
     "title": "خلاصه‌ی حرفه‌ای",
-    "lead": "لید تیم توسعه‌ی فرانت‌اند با تجربه در ماژول‌های ERP، پنل‌های مدیریت سازمانی، سامانه‌های رفاهی کارکنان و اپلیکیشن‌های تجاری بلادرنگ، با تمرکز بر کاربردپذیری، نگه‌داری‌پذیری و رابط‌های واکنش‌گرا.",
+    "lead": "در حال حاضر راهبری توسعه‌ی فرانت‌اند را در دانا بر عهده دارم. مسئولیت پیاده‌سازی رابط کاربری، تصمیم‌های فنی و تحویل با من است و برایم مهم است محصول برای کاربر روشن و برای تیم قابل نگه‌داری باشد.",
     "points": [
       {
         "t": "سامانه‌های سازمانی",
-        "d": "توسعه‌ی ماژول‌های ERP شامل حسابداری مالی، اتوماسیون اداری، رفاهی کارکنان، کارتابل و مدیریت امور حقوقی، به همراه پنل‌های مدیر و کاربر."
+        "d": "ماژول‌های حسابداری مالی، اتوماسیون اداری، رفاهی کارکنان، کارتابل و امور حقوقی، هر کدام با پنل مدیر و کاربر."
       },
       {
-        "t": "راهبری فرانت‌اند",
-        "d": "مسئولیت پیاده‌سازی رابط کاربری، تصمیم‌های فنی و تحویل، از تحلیل UI/UX تا اجرا."
+        "t": "راهبری فنی",
+        "d": "کار را از تحلیل UI/UX تا انتشار پیش می‌برم و پاسخ‌گوی تصمیم‌هایی هستم که در این مسیر گرفته می‌شود."
       },
       {
-        "t": "توسعه با کمک هوش مصنوعی",
-        "d": "استفاده‌ی روزانه از Claude و Codex با پرامپت‌های دقیق و مشخص، و بازبینی کد تولیدشده از نظر کیفیت، کارایی و نگه‌داری‌پذیری."
+        "t": "همکاری با هوش مصنوعی",
+        "d": "هر روز با Claude و Codex کار می‌کنم، دستورها را دقیق و محدود می‌نویسم و پیش از انتشار، کد را از نظر کیفیت، کارایی و نگه‌داری‌پذیری بازبینی می‌کنم."
       }
     ]
   },
   "work": {
     "title": "پروژه‌های منتخب",
-    "lead": "محصولات توسعه‌داده‌شده در دانا و تیم‌های نرم‌افزار سازمانی.",
+    "lead": "شش محصول از دوره‌ی کاری‌ام در دانا و تیم‌های نرم‌افزار سازمانی.",
+    "note": "تصاویر، بازسازی نمایشی رابط‌ها با داده‌های نمونه هستند و از محصول واقعی گرفته نشده‌اند.",
+    "enlarge": "بزرگ‌نمایی",
+    "close": "بستن",
     "items": [
       {
         "name": "سایت‌ساز چندسکویی",
         "org": "دانا",
-        "desc": "اپلیکیشنی برای ساخت وب‌سایت که با Claude و Codex و به روش vibe coding توسعه یافته و همچنان در حال توسعه و پشتیبانی است.",
-        "tags": [
-          "Claude",
-          "Codex",
-          "چندسکویی"
-        ]
+        "desc": "اپلیکیشنی برای ساخت وب‌سایت که با Claude و Codex ساخته‌ام و توسعه‌ی آن ادامه دارد.",
+        "points": [
+          "طراحی، پیاده‌سازی و بازسازی کد با ابزارهای هوش مصنوعی",
+          "بازبینی کد تولیدشده پیش از هر انتشار",
+          "توسعه و پشتیبانی مستمر"
+        ],
+        "stack": "Claude, Codex, AI-assisted development"
       },
       {
         "name": "حسابداری مالی",
         "org": "ماژول ERP",
-        "desc": "مدیریت اسناد حسابداری، دوره‌های مالی، حساب‌های تفصیلی، مراکز هزینه و گردش اسناد، با دریافت و مدیریت داده از طریق React Query و Axios.",
-        "tags": [
-          "React Query",
-          "Axios",
-          "Ant Design"
-        ]
+        "desc": "بخش حسابداری یک سامانه‌ی برنامه‌ریزی منابع سازمان؛ جایی که دقت و روشن بودن گردش اسناد بیشترین اهمیت را دارد.",
+        "points": [
+          "اسناد حسابداری و گردش تأیید آن‌ها",
+          "دوره‌های مالی، حساب‌های تفصیلی و مراکز هزینه",
+          "مدیریت داده‌ی سرور با React Query و Axios"
+        ],
+        "stack": "React, TypeScript, Ant Design, React Query, Axios"
       },
       {
         "name": "اتوماسیون اداری",
         "org": "ماژول ERP",
-        "desc": "کارتابل نامه‌های وارده، صادره و داخلی و دبیرخانه؛ بایگانی پوشه‌ای اسناد با امکان پیش‌نمایش، رونوشت و ویرایش؛ امضای دیجیتال و اعلان با SignalR.",
-        "tags": [
-          "SignalR",
-          "امضای دیجیتال",
-          "بایگانی"
-        ]
+        "desc": "مکاتبات رسمی و بایگانی اسناد سازمان، از کارتابل تا دبیرخانه.",
+        "points": [
+          "نامه‌های وارده، صادره و داخلی",
+          "بایگانی پوشه‌ای با پیش‌نمایش، رونوشت و ویرایش",
+          "امضای دیجیتال و اعلان با SignalR"
+        ],
+        "stack": "React, TypeScript, SignalR"
       },
       {
         "name": "سامانه‌ی رفاهی کارکنان",
         "org": "بنیاد مستضعفان",
-        "desc": "رزرو هتل و مدیریت اقامت، خدمات، سبد خرید با کد QR، پنل‌های مدیر و کاربر و اعلان لحظه‌ای درخواست‌ها.",
-        "tags": [
-          "QR",
-          "بلادرنگ",
-          "رزرو"
-        ]
+        "desc": "سامانه‌ای که کارکنان از طریق آن اقامت رزرو می‌کنند و از خدمات رفاهی بهره می‌برند.",
+        "points": [
+          "رزرو هتل و مدیریت اقامت",
+          "خدمات و سبد خرید با کد QR",
+          "پنل مدیر و کاربر با اعلان لحظه‌ای درخواست‌ها"
+        ],
+        "stack": "React, TypeScript, SignalR, QR codes"
       },
       {
-        "name": "اپلیکیشن برق",
+        "name": "سامانه‌ی خرید برق",
         "org": "مدیریت انشعاب و خرید برق",
-        "desc": "پنل‌های مدیر و کاربر برای مدیریت انشعاب و خرید برق، گردش تأیید، ابطال و قیمت‌گذاری، داشبورد، مدیریت دسترسی و خروجی Excel.",
-        "tags": [
-          "داشبورد",
-          "مدیریت دسترسی",
+        "desc": "مدیریت انشعاب‌ها و خریدهای برق، با پنل‌های جداگانه برای مدیر و کاربر.",
+        "points": [
+          "گردش تأیید، ابطال و قیمت‌گذاری",
+          "داشبورد و مدیریت دسترسی",
           "خروجی Excel"
-        ]
+        ],
+        "stack": "React, TypeScript, Excel export"
       },
       {
         "name": "سامانه‌ی حقوقی",
         "org": "مدیریت پرونده‌های حقوقی",
-        "desc": "ثبت‌نام و مدیریت پروفایل وکلا، گردش امن اطلاعات شخصی و حرفه‌ای، اعتبارسنجی فرم‌ها و امکانات مدیریت پرونده.",
-        "tags": [
-          "فرم",
-          "اعتبارسنجی",
-          "امنیت"
-        ]
+        "desc": "سامانه‌ای برای ثبت‌نام وکلا و مدیریت پروفایل و پرونده‌های آن‌ها.",
+        "points": [
+          "ثبت‌نام و مدیریت پروفایل وکلا",
+          "نگه‌داری امن اطلاعات شخصی و حرفه‌ای",
+          "اعتبارسنجی فرم‌ها و مدیریت پرونده"
+        ],
+        "stack": "React, TypeScript, form validation"
       }
     ]
   },
-  "mock": {
-    "builder": {
-      "title": "وب‌سایت جدید",
-      "a": "سربرگ",
-      "b": "گالری",
-      "c": "انتشار"
-    },
-    "ledger": {
-      "title": "اسناد حسابداری",
-      "a": "حساب",
-      "b": "بدهکار",
-      "c": "بستانکار",
-      "d": "تراز"
-    },
-    "mail": {
-      "title": "کارتابل",
-      "a": "وارده",
-      "b": "صادره",
-      "c": "دبیرخانه",
-      "d": "امضا شد"
-    },
-    "hotel": {
-      "title": "رزرو اقامت",
-      "a": "اتاق",
-      "b": "سبد خرید",
-      "c": "رزرو شد"
-    },
-    "energy": {
-      "title": "مصرف",
-      "a": "خریدها",
-      "b": "تأیید",
-      "c": "در انتظار"
-    },
-    "legal": {
-      "title": "پروفایل وکیل",
-      "a": "نام و نام خانوادگی",
-      "b": "شماره پروانه",
-      "c": "تأیید شده"
-    }
-  },
-  "prompts": [
-    "سایت‌ساز چندسکویی",
-    "ماژول حسابداری مالی",
-    "ماژول اتوماسیون اداری",
-    "سامانه‌ی رفاهی کارکنان",
-    "اپلیکیشن برق",
-    "سامانه‌ی حقوقی"
-  ],
   "path": {
     "title": "سوابق کاری",
     "now": "اکنون",
@@ -487,7 +399,7 @@ const fa: Dict = {
     "email": "ارسال ایمیل",
     "call": "تماس"
   },
-  "footer": "© نفیسه تهرانی"
+  "footer": "© نفیسه طهرانی"
 };
 
 const ar: Dict = {
@@ -500,7 +412,7 @@ const ar: Dict = {
     "طهراني"
   ],
   "role": "قائدة فريق تطوير الواجهات الأمامية",
-  "intro": "خبرة تزيد على أربع سنوات في تطوير تطبيقات الويب المؤسسية ومنصات الأعمال باستخدام React وNext.js وTypeScript.",
+  "intro": "أطوّر تطبيقات الويب المؤسسية باستخدام React وNext.js وTypeScript. تركّز عملي خلال أكثر من أربع سنوات على وحدات ERP ولوحات الإدارة والأنظمة الفورية.",
   "nav": {
     "work": "المشاريع",
     "path": "الخبرة",
@@ -513,7 +425,8 @@ const ar: Dict = {
   "hero": {
     "primary": "عرض المشاريع",
     "resume": "تنزيل السيرة الذاتية",
-    "based": "طهران، إيران"
+    "based": "طهران، إيران",
+    "shots": "شاشات تمثيلية للوحة شراء الكهرباء وتطبيق رفاه الموظفين"
   },
   "stats": [
     {
@@ -529,144 +442,99 @@ const ar: Dict = {
       "label": "جهات عمل"
     }
   ],
-  "studio": {
-    "label": "رسوم توضيحية للمشاريع المختارة",
-    "build": "جارٍ العرض",
-    "ready": "مشروع",
-    "note": "شاشات توضيحية وليست لقطات من المنتجات"
-  },
   "about": {
     "title": "الملخص المهني",
-    "lead": "قائدة فريق تطوير الواجهات الأمامية بخبرة في وحدات ERP ولوحات الإدارة المؤسسية ومنصات رفاه الموظفين وتطبيقات الأعمال الفورية، مع تركيز على سهولة الاستخدام وقابلية الصيانة والواجهات المتجاوبة.",
+    "lead": "أقود حالياً تطوير الواجهات الأمامية في دانا. أتولى تنفيذ واجهات المستخدم والقرارات التقنية والتسليم، ويهمّني أن يكون المنتج واضحاً للمستخدم وسهل الصيانة للفريق.",
     "points": [
       {
         "t": "الأنظمة المؤسسية",
-        "d": "تطوير وحدات ERP تشمل المحاسبة المالية والأتمتة المكتبية ورفاه الموظفين والمراسلات والإدارة القانونية، مع لوحتي المدير والمستخدم."
+        "d": "وحدات المحاسبة المالية والأتمتة المكتبية ورفاه الموظفين والمراسلات والشؤون القانونية، مع لوحة للمدير وأخرى للمستخدم."
       },
       {
-        "t": "قيادة الواجهات الأمامية",
-        "d": "مسؤولية تنفيذ واجهات المستخدم والقرارات التقنية والتسليم، من تحليل UI/UX حتى التنفيذ."
+        "t": "القيادة التقنية",
+        "d": "أتابع العمل من تحليل UI/UX حتى الإطلاق، وأتحمل مسؤولية القرارات المتخذة خلاله."
       },
       {
-        "t": "التطوير بمساعدة الذكاء الاصطناعي",
-        "d": "استخدام يومي لـ Claude وCodex بتعليمات دقيقة ومحددة، مع مراجعة الشيفرة المولَّدة من حيث الجودة والأداء وقابلية الصيانة."
+        "t": "العمل مع الذكاء الاصطناعي",
+        "d": "أستخدم Claude وCodex يومياً بتعليمات دقيقة ومحددة، وأراجع الشيفرة من حيث الجودة والأداء وقابلية الصيانة قبل الإطلاق."
       }
     ]
   },
   "work": {
     "title": "مشاريع مختارة",
-    "lead": "منتجات طُوِّرت في دانا وضمن فرق البرمجيات المؤسسية.",
+    "lead": "ستة منتجات من عملي في دانا وضمن فرق البرمجيات المؤسسية.",
+    "note": "الشاشات إعادة تمثيل للواجهات ببيانات تجريبية، وليست لقطات من المنتجات الفعلية.",
+    "enlarge": "تكبير",
+    "close": "إغلاق",
     "items": [
       {
         "name": "منشئ مواقع متعدد المنصات",
         "org": "دانا",
-        "desc": "تطبيق لإنشاء المواقع طُوِّر مع Claude وCodex بأسلوب vibe coding، وما زال قيد التطوير والصيانة.",
-        "tags": [
-          "Claude",
-          "Codex",
-          "متعدد المنصات"
-        ]
+        "desc": "تطبيق لإنشاء المواقع بنيته باستخدام Claude وCodex وما زلت أطوّره.",
+        "points": [
+          "التصميم والتنفيذ وإعادة الهيكلة بأدوات الذكاء الاصطناعي",
+          "مراجعة الشيفرة المولَّدة قبل كل إصدار",
+          "تطوير وصيانة مستمران"
+        ],
+        "stack": "Claude, Codex, AI-assisted development"
       },
       {
         "name": "المحاسبة المالية",
         "org": "وحدة ERP",
-        "desc": "إدارة المستندات المحاسبية والفترات المالية والحسابات التفصيلية ومراكز التكلفة ودورة المستندات، مع إدارة البيانات عبر React Query وAxios.",
-        "tags": [
-          "React Query",
-          "Axios",
-          "Ant Design"
-        ]
+        "desc": "قسم المحاسبة في نظام تخطيط موارد المؤسسة، حيث الدقة ووضوح دورة المستندات أولوية.",
+        "points": [
+          "المستندات المحاسبية ومسار اعتمادها",
+          "الفترات المالية والحسابات التفصيلية ومراكز التكلفة",
+          "إدارة بيانات الخادم عبر React Query وAxios"
+        ],
+        "stack": "React, TypeScript, Ant Design, React Query, Axios"
       },
       {
         "name": "الأتمتة المكتبية",
         "org": "وحدة ERP",
-        "desc": "صندوق للمراسلات الواردة والصادرة والداخلية والأمانة، وأرشفة المستندات في مجلدات مع المعاينة والنسخ والتعديل، والتوقيع الرقمي وإشعارات SignalR.",
-        "tags": [
-          "SignalR",
-          "توقيع رقمي",
-          "أرشفة"
-        ]
+        "desc": "المراسلات الرسمية وأرشفة مستندات المؤسسة، من صندوق المراسلات إلى الأمانة.",
+        "points": [
+          "المراسلات الواردة والصادرة والداخلية",
+          "أرشيف في مجلدات مع المعاينة والنسخ والتعديل",
+          "التوقيع الرقمي وإشعارات SignalR"
+        ],
+        "stack": "React, TypeScript, SignalR"
       },
       {
         "name": "منصة رفاه الموظفين",
         "org": "مؤسسة المستضعفين",
-        "desc": "حجز الفنادق وإدارة الإقامة، والخدمات، وسلة مشتريات برموز QR، ولوحتا المدير والمستخدم، وإشعارات فورية للطلبات.",
-        "tags": [
-          "QR",
-          "فوري",
-          "حجز"
-        ]
+        "desc": "منصة يحجز الموظفون من خلالها الإقامة ويستفيدون من خدمات الرفاه.",
+        "points": [
+          "حجز الفنادق وإدارة الإقامة",
+          "الخدمات وسلة المشتريات برموز QR",
+          "لوحتا المدير والمستخدم مع تنبيهات فورية للطلبات"
+        ],
+        "stack": "React, TypeScript, SignalR, QR codes"
       },
       {
-        "name": "تطبيق برق",
+        "name": "نظام شراء الكهرباء",
         "org": "إدارة حسابات الكهرباء",
-        "desc": "لوحتا المدير والمستخدم لإدارة حسابات الكهرباء ومشترياتها، ومسارات الاعتماد والإلغاء والتسعير، ولوحات البيانات وإدارة الصلاحيات وتصدير Excel.",
-        "tags": [
-          "لوحات بيانات",
-          "إدارة الصلاحيات",
+        "desc": "إدارة حسابات الكهرباء ومشترياتها مع لوحتين منفصلتين للمدير والمستخدم.",
+        "points": [
+          "مسارات الاعتماد والإلغاء والتسعير",
+          "لوحات البيانات وإدارة الصلاحيات",
           "تصدير Excel"
-        ]
+        ],
+        "stack": "React, TypeScript, Excel export"
       },
       {
         "name": "المنصة القانونية",
         "org": "إدارة القضايا القانونية",
-        "desc": "تسجيل المحامين وإدارة ملفاتهم، ومسارات آمنة للبيانات الشخصية والمهنية، والتحقق من النماذج وخصائص إدارة القضايا.",
-        "tags": [
-          "نماذج",
-          "تحقق",
-          "أمان"
-        ]
+        "desc": "منصة لتسجيل المحامين وإدارة ملفاتهم وقضاياهم.",
+        "points": [
+          "تسجيل المحامين وإدارة ملفاتهم",
+          "حماية البيانات الشخصية والمهنية",
+          "التحقق من النماذج وإدارة القضايا"
+        ],
+        "stack": "React, TypeScript, form validation"
       }
     ]
   },
-  "mock": {
-    "builder": {
-      "title": "موقع جديد",
-      "a": "الترويسة",
-      "b": "المعرض",
-      "c": "نشر"
-    },
-    "ledger": {
-      "title": "المستندات المحاسبية",
-      "a": "الحساب",
-      "b": "مدين",
-      "c": "دائن",
-      "d": "متوازن"
-    },
-    "mail": {
-      "title": "المراسلات",
-      "a": "الوارد",
-      "b": "الصادر",
-      "c": "الأمانة",
-      "d": "تم التوقيع"
-    },
-    "hotel": {
-      "title": "احجز إقامة",
-      "a": "غرفة",
-      "b": "السلة",
-      "c": "تم الحجز"
-    },
-    "energy": {
-      "title": "الاستهلاك",
-      "a": "المشتريات",
-      "b": "اعتماد",
-      "c": "قيد الانتظار"
-    },
-    "legal": {
-      "title": "ملف المحامي",
-      "a": "الاسم الكامل",
-      "b": "رقم الرخصة",
-      "c": "موثّق"
-    }
-  },
-  "prompts": [
-    "منشئ مواقع متعدد المنصات",
-    "وحدة المحاسبة المالية",
-    "وحدة الأتمتة المكتبية",
-    "منصة رفاه الموظفين",
-    "تطبيق برق",
-    "المنصة القانونية"
-  ],
   "path": {
     "title": "الخبرة العملية",
     "now": "حتى الآن",

@@ -13,13 +13,10 @@ const vazir = localFont({
 });
 
 // Runs before first paint so the saved theme never flashes.
-const boot = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.classList.add('js')})()`;
+const boot = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t||'dark';d.classList.add('js')})()`;
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f4fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#100e28" },
-  ],
+  themeColor: "#0a1330",
 };
 
 export const dynamicParams = false;
